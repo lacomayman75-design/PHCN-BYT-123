@@ -1,0 +1,2197 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tra Cứu Nhanh Lâm Sàng PHCN - QĐ 3109/2014 & QĐ 3553/2025</title>
+    <!-- Tải Tailwind CSS qua CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Inter hỗ trợ tiếng Việt sắc nét -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
+                    colors: {
+                        tealmed: { 50: '#f0fdfa', 100: '#ccfbf1', 500: '#14b8a6', 600: '#0d9488', 700: '#0f766e', 800: '#115e59' },
+                        bluemed: { 50: '#f0f9ff', 100: '#e0f2fe', 500: '#0ea5e9', 600: '#0284c7', 700: '#0369a1' }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-color: #f8fafc; color: #0f172a; }
+        .glass-card { background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(8px); }
+        .custom-scrollbar::-webkit-scrollbar { width: 6px; height: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: #f1f5f9; border-radius: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+        .fade-in { animation: fadeIn 0.25s ease-out forwards; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body class="font-sans antialiased min-h-screen flex flex-col">
+
+    <!-- HEADER / NAVBAR -->
+    <header class="bg-gradient-to-r from-tealmed-700 via-tealmed-600 to-bluemed-600 text-white shadow-md sticky top-0 z-30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between py-3.5 gap-3">
+                <!-- Logo & Tiêu đề -->
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-white/15 backdrop-blur flex items-center justify-center border border-white/20 shrink-0">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v3m0 12v3m9-9h-3M6 12H3" opacity="0.4"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 class="text-lg sm:text-xl font-bold tracking-tight leading-tight">PHCN Lâm Sàng Pro</h1>
+                        <p class="text-xs text-tealmed-100">Cơ sở dữ liệu Bộ Y tế: QĐ 3109/2014 & QĐ 3553/2025</p>
+                    </div>
+                </div>
+
+                <!-- Navigation Tabs -->
+                <nav class="flex overflow-x-auto custom-scrollbar gap-1.5 pb-1 md:pb-0" id="main-nav">
+                    <button data-tab="dashboard" class="nav-btn whitespace-nowrap px-3.5 py-2 rounded-lg text-sm font-medium transition-all bg-white text-tealmed-700 shadow-sm">
+                        Tổng quan & Tra cứu
+                    </button>
+                    <button data-tab="catalog" class="nav-btn whitespace-nowrap px-3.5 py-2 rounded-lg text-sm font-medium transition-all text-white/90 hover:bg-white/15">
+                        Bệnh lý (13)
+                    </button>
+                    <button data-tab="decision-tree" class="nav-btn whitespace-nowrap px-3.5 py-2 rounded-lg text-sm font-medium transition-all text-white/90 hover:bg-white/15">
+                        Cây quyết định (3)
+                    </button>
+                    <button data-tab="safety" class="nav-btn whitespace-nowrap px-3.5 py-2 rounded-lg text-sm font-medium transition-all text-white/90 hover:bg-white/15">
+                        Chống chỉ định & An toàn
+                    </button>
+                    <button data-tab="qtkt" class="nav-btn whitespace-nowrap px-3.5 py-2 rounded-lg text-sm font-medium transition-all text-white/90 hover:bg-white/15">
+                        Đối chiếu 204 QTKT
+                    </button>
+                    <button data-tab="toc" class="nav-btn whitespace-nowrap px-3.5 py-2 rounded-lg text-sm font-medium transition-all text-white/90 hover:bg-white/15">
+                        Mục lục QTKT (1-204)
+                    </button>
+                    <button onclick="openAssessmentLibrary()" class="whitespace-nowrap px-3.5 py-2 rounded-lg text-sm font-semibold transition-all bg-amber-400 text-slate-900 hover:bg-amber-300 shadow-sm flex items-center gap-1.5">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                        Bảng lượng giá
+                    </button>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT CONTAINER -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+        <!-- ================= TAB 1: DASHBOARD ================= -->
+        <section id="tab-dashboard" class="tab-content fade-in space-y-6">
+            <!-- Hero Search Banner -->
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200/80 relative overflow-hidden">
+                <div class="absolute right-0 top-0 -mt-6 -mr-6 w-40 h-40 rounded-full bg-tealmed-50 opacity-70 pointer-events-none"></div>
+                <div class="max-w-3xl relative z-10">
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-tealmed-50 text-tealmed-700 border border-tealmed-200 mb-3">
+                        <span class="w-2 h-2 rounded-full bg-tealmed-500 animate-pulse"></span>
+                        Tra cứu thông minh theo thời gian thực
+                    </span>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mb-2">Tìm kiếm nhanh phác đồ, mã QTKT & chống chỉ định</h2>
+                    <p class="text-slate-600 text-sm mb-5">Nhập tên bệnh lý (vd: <i>xơ hóa cơ, bại não, ACL</i>), triệu chứng (<i>bàn tay rũ, Cobb</i>), mã kỹ thuật (<i>17.1, 148</i>) hoặc từ khóa an toàn (<i>động kinh, vòng chỉ thép</i>).</p>
+
+                    <div class="relative">
+                        <svg class="w-5 h-5 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"/>
+                        </svg>
+                        <input type="text" id="global-search" placeholder="Tìm kiếm bệnh lý, kỹ thuật, chống chỉ định, mã QTKT..."
+                            class="w-full pl-11 pr-10 py-3.5 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-tealmed-500 focus:border-tealmed-500 text-sm sm:text-base transition-all shadow-inner">
+                        <button id="clear-search" class="hidden absolute right-3 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-slate-600">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                        </button>
+                    </div>
+
+                    <!-- Bộ lọc nhanh chuyên khoa -->
+                    <div class="flex flex-wrap gap-2 mt-4" id="quick-filters">
+                        <button data-filter="all" class="filter-chip px-3 py-1.5 rounded-lg text-xs font-medium bg-tealmed-600 text-white shadow-sm transition">Tất cả</button>
+                        <button data-filter="Nhi khoa" class="filter-chip px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 text-slate-700 hover:bg-tealmed-50 hover:text-tealmed-700 transition">Nhi khoa</button>
+                        <button data-filter="Cơ xương khớp & Chấn thương" class="filter-chip px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 text-slate-700 hover:bg-tealmed-50 hover:text-tealmed-700 transition">Cơ xương khớp & Chấn thương</button>
+                        <button data-filter="Thần kinh & Cột sống" class="filter-chip px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 text-slate-700 hover:bg-tealmed-50 hover:text-tealmed-700 transition">Thần kinh & Cột sống</button>
+                        <button data-filter="QTKT" class="filter-chip px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 text-slate-700 hover:bg-tealmed-50 hover:text-tealmed-700 transition">Quy trình kỹ thuật (QTKT)</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Kết quả tìm kiếm Real-time (hiện khi gõ) -->
+            <div id="search-results-container" class="hidden space-y-4">
+                <div class="flex items-center justify-between">
+                    <h3 class="text-base font-bold text-slate-800">Kết quả tra cứu nhanh (<span id="search-count">0</span>)</h3>
+                </div>
+                <div id="search-results-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+            </div>
+
+            <!-- Thẻ thống kê trực quan -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4" id="dashboard-stats">
+                <div onclick="switchTab('catalog')" class="cursor-pointer bg-white rounded-2xl p-5 border border-slate-200 shadow-sm hover:shadow-md hover:border-tealmed-300 transition group">
+                    <div class="flex items-center justify-between mb-3">
+                        <div class="w-11 h-11 rounded-xl bg-tealmed-50 text-tealmed-600 flex items-center justify-center group-hover:scale-105 transition">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25"/></svg>
+                        </div>
+                        <span class="text-xs font-semibold px-2 py-0.5 rounded bg-tealmed-50 text-tealmed-700">QĐ 3109/2014</span>
+                    </div>
+                    <p class="text-3xl font-extrabold text-slate-900">13</p>
+                    <p class="text-sm font-medium text-slate-600 mt-1">Nhóm bệnh lý cốt lõi đã nạp</p>
+                </div>
+
+                <div onclick="switchTab('qtkt')" class="cursor-pointer bg-white rounded-2xl p-5 border border-slate-200 shadow-sm hover:shadow-md hover:border-bluemed-300 transition group">
+                    <div class="flex items-center justify-between mb-3">
+                        <div class="w-11 h-11 rounded-xl bg-bluemed-50 text-bluemed-600 flex items-center justify-center group-hover:scale-105 transition">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h3.75M9 15h3.75M9 18h3.75m3 .75H18a2.25 2.25 0 002.25-2.25V6.108c0-1.135-.845-2.098-1.976-2.192a48.424 48.424 0 00-1.123-.08m-5.801 0c-.065.21-.1.433-.1.664 0 .414.336.75.75.75h4.5a.75.75 0 00.75-.75 2.25 2.25 0 00-.1-.664m-5.8 0A2.251 2.251 0 0113.5 2.25H15c1.012 0 1.867.668 2.15 1.586m-5.8 0c-.376.023-.75.05-1.124.08C9.095 4.01 8.25 4.973 8.25 6.108V8.25m0 0H4.875c-.621 0-1.125.504-1.125 1.125v11.25c0 .621.504 1.125 1.125 1.125h9.75c.621 0 1.125-.504 1.125-1.125V9.375c0-.621-.504-1.125-1.125-1.125H8.25z"/></svg>
+                        </div>
+                        <span class="text-xs font-semibold px-2 py-0.5 rounded bg-bluemed-50 text-bluemed-700">QĐ 3553/2025</span>
+                    </div>
+                    <p class="text-3xl font-extrabold text-slate-900">204</p>
+                    <p class="text-sm font-medium text-slate-600 mt-1">Quy trình kỹ thuật (Tập 1)</p>
+                </div>
+
+                <div onclick="switchTab('decision-tree')" class="cursor-pointer bg-white rounded-2xl p-5 border border-slate-200 shadow-sm hover:shadow-md hover:border-indigo-300 transition group">
+                    <div class="flex items-center justify-between mb-3">
+                        <div class="w-11 h-11 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center group-hover:scale-105 transition">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7.5 21L3 16.5m0 0L7.5 12M3 16.5h13.5m0-13.5L21 7.5m0 0L16.5 12M21 7.5H7.5"/></svg>
+                        </div>
+                        <span class="text-xs font-semibold px-2 py-0.5 rounded bg-indigo-50 text-indigo-700">Tương tác</span>
+                    </div>
+                    <p class="text-3xl font-extrabold text-slate-900">3</p>
+                    <p class="text-sm font-medium text-slate-600 mt-1">Cây quyết định lâm sàng</p>
+                </div>
+
+                <div onclick="switchTab('safety')" class="cursor-pointer bg-white rounded-2xl p-5 border border-slate-200 shadow-sm hover:shadow-md hover:border-rose-300 transition group">
+                    <div class="flex items-center justify-between mb-3">
+                        <div class="w-11 h-11 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center group-hover:scale-105 transition">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z"/></svg>
+                        </div>
+                        <span class="text-xs font-semibold px-2 py-0.5 rounded bg-rose-50 text-rose-700">Cảnh báo</span>
+                    </div>
+                    <p class="text-3xl font-extrabold text-slate-900">12+</p>
+                    <p class="text-sm font-medium text-slate-600 mt-1">Chống chỉ định tuyệt đối</p>
+                </div>
+            </div>
+
+            <!-- Giới thiệu nguồn tài liệu -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="bg-gradient-to-br from-tealmed-50 to-white rounded-2xl p-5 border border-tealmed-100">
+                    <h4 class="font-bold text-tealmed-900 flex items-center gap-2 mb-1.5">
+                        <span class="w-2.5 h-2.5 rounded-full bg-tealmed-600"></span>
+                        Quyết định số 3109/QĐ-BYT (19/8/2014)
+                    </h4>
+                    <p class="text-sm text-slate-600 leading-relaxed">"Hướng dẫn chẩn đoán, điều trị chuyên ngành Phục hồi chức năng" — Tài liệu chuẩn cung cấp tiêu chuẩn chẩn đoán, dấu hiệu lâm sàng, phác đồ vận động, nẹp chỉnh hình và chỉ định/chống chỉ định thuốc.</p>
+                </div>
+                <div class="bg-gradient-to-br from-bluemed-50 to-white rounded-2xl p-5 border border-bluemed-100">
+                    <h4 class="font-bold text-bluemed-900 flex items-center gap-2 mb-1.5">
+                        <span class="w-2.5 h-2.5 rounded-full bg-bluemed-600"></span>
+                        Quyết định số 3553/QĐ-BYT (14/11/2025)
+                    </h4>
+                    <p class="text-sm text-slate-600 leading-relaxed">"Hướng dẫn quy trình kỹ thuật về Phục hồi chức năng - Tập 1" gồm 204 quy trình kỹ thuật chuẩn hóa, liên kết mã kỹ thuật Thông tư 23/2024/TT-BYT và các thông số thực hiện chi tiết.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= TAB 2: CATALOG BỆNH LÝ ================= -->
+        <section id="tab-catalog" class="tab-content hidden fade-in space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                <div>
+                    <h2 class="text-xl font-bold text-slate-900">Bệnh lý & Phác đồ điều trị PHCN</h2>
+                    <p class="text-sm text-slate-500">Trích xuất từ QĐ 3109/2014 kèm liên kết mã QTKT trong QĐ 3553/2025. Bấm vào thẻ để xem chi tiết.</p>
+                </div>
+                <select id="catalog-filter-select" class="px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-sm font-medium text-slate-700 focus:ring-2 focus:ring-tealmed-500 focus:outline-none">
+                    <option value="all">Tất cả chuyên khoa (13)</option>
+                    <option value="Nhi khoa">Nhi khoa</option>
+                    <option value="Cơ xương khớp & Chấn thương">Cơ xương khớp & Chấn thương</option>
+                    <option value="Thần kinh & Cột sống">Thần kinh & Cột sống</option>
+                </select>
+            </div>
+            <div id="catalog-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+        </section>
+
+        <!-- ================= TAB 3: CÂY QUYẾT ĐỊNH TƯƠNG TÁC ================= -->
+        <section id="tab-decision-tree" class="tab-content hidden fade-in space-y-5">
+            <div>
+                <h2 class="text-xl font-bold text-slate-900">Cây quyết định tiếp cận lâm sàng (Interactive)</h2>
+                <p class="text-sm text-slate-500">Chọn tình huống lâm sàng và trả lời từng bước để đi tới phác đồ điều trị, cảnh báo an toàn và nguồn trích dẫn tương ứng.</p>
+            </div>
+
+            <!-- Chọn cây quyết định -->
+            <div class="flex flex-wrap gap-2" id="tree-selector">
+                <button data-tree="spine" class="tree-tab-btn px-4 py-2.5 rounded-xl text-sm font-semibold bg-tealmed-600 text-white shadow-sm transition">
+                    1. Đau cột sống cổ / thắt lưng
+                </button>
+                <button data-tree="cp" class="tree-tab-btn px-4 py-2.5 rounded-xl text-sm font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-tealmed-50 transition">
+                    2. Tiếp cận Trẻ Bại não
+                </button>
+                <button data-tree="nerve" class="tree-tab-btn px-4 py-2.5 rounded-xl text-sm font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-tealmed-50 transition">
+                    3. Tổn thương TK ngoại biên (Quay/Giữa/Trụ)
+                </button>
+            </div>
+
+            <!-- Khu vực hiển thị cây quyết định -->
+            <div id="tree-container" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6"></div>
+        </section>
+
+        <!-- ================= TAB 4: CHỈ ĐỊNH - CHỐNG CHỈ ĐỊNH & AN TOÀN ================= -->
+        <section id="tab-safety" class="tab-content hidden fade-in space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                <div>
+                    <h2 class="text-xl font-bold text-slate-900">Tổng hợp Chỉ định - Chống chỉ định & Lưu ý an toàn</h2>
+                    <p class="text-sm text-slate-500">Các cảnh báo đỏ cần rà soát kỹ trước khi thực hiện thủ thuật Vật lý trị liệu, Vận động, Bó bột hoặc Tiêm thuốc.</p>
+                </div>
+                <select id="safety-filter" class="px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-sm font-medium text-slate-700 focus:ring-2 focus:ring-tealmed-500 focus:outline-none">
+                    <option value="all">Tất cả phân nhóm</option>
+                    <option value="VLTL">Vật lý trị liệu (Nhiệt/Điện/Ánh sáng)</option>
+                    <option value="Vận động">Vận động & Kéo giãn</option>
+                    <option value="Chỉnh hình">Nẹp / Bó bột chỉnh hình</option>
+                    <option value="Thuốc">Thuốc / Tiêm</option>
+                </select>
+            </div>
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse text-sm">
+                        <thead class="bg-slate-50 text-slate-700 font-semibold border-b border-slate-200">
+                            <tr>
+                                <th class="p-4">Kỹ thuật / Phương pháp</th>
+                                <th class="p-4">Phân nhóm</th>
+                                <th class="p-4">Chỉ định chính</th>
+                                <th class="p-4">Chống chỉ định tuyệt đối & Cảnh báo</th>
+                                <th class="p-4">Nguồn trích dẫn</th>
+                            </tr>
+                        </thead>
+                        <tbody id="safety-tbody" class="divide-y divide-slate-100"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= TAB 5: DANH MỤC 204 QTKT ================= -->
+        <section id="tab-qtkt" class="tab-content hidden fade-in space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                <div>
+                    <h2 class="text-xl font-bold text-slate-900">Đối chiếu Quy trình kỹ thuật (QĐ 3553/2025 - Tập 1)</h2>
+                    <p class="text-sm text-slate-500">Các QTKT tiêu biểu liên kết mã Thông tư 23/2024/TT-BYT và số trang tham chiếu.</p>
+                </div>
+                <input type="text" id="qtkt-search" placeholder="Lọc theo mã 17.x, tên kỹ thuật..."
+                    class="px-4 py-2 rounded-xl border border-slate-300 bg-white text-sm focus:ring-2 focus:ring-tealmed-500 focus:outline-none w-full sm:w-72">
+            </div>
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse text-sm">
+                        <thead class="bg-bluemed-50/70 text-bluemed-900 font-semibold border-b border-bluemed-100">
+                            <tr>
+                                <th class="p-4">Mã TT 23/2024</th>
+                                <th class="p-4">STT QTKT</th>
+                                <th class="p-4">Tên quy trình kỹ thuật</th>
+                                <th class="p-4">Nhóm kỹ thuật</th>
+                                <th class="p-4">Ghi chú / Liên kết lâm sàng</th>
+                                <th class="p-4">Trang tham chiếu</th>
+                            </tr>
+                        </thead>
+                        <tbody id="qtkt-tbody" class="divide-y divide-slate-100"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= TAB 6: MỤC LỤC QTKT (1-204) ================= -->
+        <section id="tab-toc" class="tab-content hidden fade-in space-y-5">
+            <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-4">
+                <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+                    <div>
+                        <h2 class="text-xl font-bold text-slate-900">Mục lục chi tiết 204 Quy trình kỹ thuật (QĐ 3553/2025)</h2>
+                        <p class="text-sm text-slate-500">Từ Quyết định (tr.1) đến Đo dòng niệu đồ Uroflowmetry (tr.747). Bấm vào từng dòng để xem chi tiết.</p>
+                    </div>
+                    <button onclick="openAssessmentLibrary()" class="px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-900 text-sm font-bold shadow-sm transition flex items-center gap-2 self-start md:self-auto shrink-0">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+                        Mở Thư viện Phụ lục Bảng lượng giá
+                    </button>
+                </div>
+
+                <!-- Các mục đầu tài liệu -->
+                <div class="flex flex-wrap gap-2 pt-2 border-t border-slate-100">
+                    <span class="text-xs font-semibold text-slate-500 self-center mr-1">Phần đầu tài liệu:</span>
+                    <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-medium">Quyết định (tr.1)</span>
+                    <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-medium">Lời nói đầu (tr.7)</span>
+                    <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-medium">Nguyên tắc áp dụng hướng dẫn QTKT (tr.8)</span>
+                    <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-medium">Phụ lục danh mục kỹ thuật PHCN (tr.18)</span>
+                    <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-medium">Danh mục chữ viết tắt (tr.29)</span>
+                </div>
+
+                <!-- Tìm kiếm mục lục -->
+                <div class="flex flex-col sm:flex-row gap-3">
+                    <input type="text" id="toc-search" placeholder="Tìm theo STT (vd: 148), tên kỹ thuật (vd: Ponsetti, PNF) hoặc số trang (vd: 642)..."
+                        class="flex-1 px-4 py-2.5 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white text-sm focus:ring-2 focus:ring-tealmed-500 focus:outline-none">
+                </div>
+
+                <!-- Bộ lọc chip theo 6 nhóm -->
+                <div class="flex flex-wrap gap-2" id="toc-group-filters">
+                    <button data-group="all" class="toc-chip px-3 py-1.5 rounded-lg text-xs font-semibold bg-tealmed-600 text-white shadow-sm transition">Tất cả (204+)</button>
+                    <button data-group="1" class="toc-chip px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-tealmed-50 transition">1. Vật lý trị liệu</button>
+                    <button data-group="2" class="toc-chip px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-tealmed-50 transition">2. Vận động & Dụng cụ tập</button>
+                    <button data-group="3" class="toc-chip px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-tealmed-50 transition">3. Hô hấp trị liệu</button>
+                    <button data-group="4" class="toc-chip px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-tealmed-50 transition">4. Hoạt động & Ngôn ngữ</button>
+                    <button data-group="5" class="toc-chip px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-tealmed-50 transition">5. Lượng giá & Chẩn đoán</button>
+                    <button data-group="6" class="toc-chip px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-tealmed-50 transition">6. Chuyên sâu, Tủy, Da & Bó bột</button>
+                </div>
+            </div>
+
+            <!-- Danh sách mục lục -->
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                <div class="p-3 bg-slate-50 border-b border-slate-200 text-xs font-semibold text-slate-600 flex justify-between">
+                    <span>Hiển thị <span id="toc-count" class="text-tealmed-700 font-bold">0</span> quy trình kỹ thuật</span>
+                    <span class="hidden sm:inline">Bấm vào từng dòng để xem chi tiết</span>
+                </div>
+                <div class="overflow-x-auto max-h-[65vh] overflow-y-auto custom-scrollbar">
+                    <table class="w-full text-left border-collapse text-sm">
+                        <thead class="bg-slate-50 text-slate-700 font-semibold border-b border-slate-200 sticky top-0 z-10">
+                            <tr>
+                                <th class="p-3.5 w-20">STT</th>
+                                <th class="p-3.5">Tên quy trình kỹ thuật</th>
+                                <th class="p-3.5 hidden md:table-cell">Nhóm kỹ thuật</th>
+                                <th class="p-3.5 w-24 text-right">Trang</th>
+                            </tr>
+                        </thead>
+                        <tbody id="toc-tbody" class="divide-y divide-slate-100"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-white border-t border-slate-200 py-5 mt-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+            <p>© 2026 Công cụ tra cứu nhanh lâm sàng Phục hồi chức năng (PHCN).</p>
+            <p>Dữ liệu chuẩn hóa theo QĐ 3109/QĐ-BYT (2014) và QĐ 3553/QĐ-BYT (2025).</p>
+        </div>
+    </footer>
+
+    <!-- DETAIL MODAL CHO BỆNH LÝ -->
+    <div id="detail-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm">
+        <div class="bg-white rounded-2xl max-w-3xl w-full max-h-[90vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden fade-in">
+            <div class="p-5 border-b border-slate-100 flex items-start justify-between gap-4 bg-gradient-to-r from-tealmed-50 to-white">
+                <div>
+                    <span id="modal-category" class="inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold bg-tealmed-100 text-tealmed-800 mb-1.5"></span>
+                    <h3 id="modal-title" class="text-xl font-bold text-slate-900"></h3>
+                    <p id="modal-source" class="text-xs font-medium text-slate-500 mt-1"></p>
+                </div>
+                <button id="close-modal" class="p-2 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+            <div id="modal-body" class="p-6 overflow-y-auto custom-scrollbar space-y-5 text-sm text-slate-700 leading-relaxed"></div>
+            <div class="p-4 border-t border-slate-100 bg-slate-50 flex justify-end">
+                <button onclick="closeDetailModal()" class="px-5 py-2 rounded-xl bg-tealmed-600 hover:bg-tealmed-700 text-white text-sm font-semibold transition">Đóng</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL CHI TIẾT QUY TRÌNH KỸ THUẬT (MỤC LỤC) -->
+    <div id="toc-detail-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm">
+        <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden fade-in">
+            <div class="p-5 border-b border-slate-100 flex items-start justify-between gap-4 bg-gradient-to-r from-bluemed-50 to-white">
+                <div>
+                    <span id="toc-modal-group" class="inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold bg-bluemed-100 text-bluemed-800 mb-1.5"></span>
+                    <h3 id="toc-modal-title" class="text-lg font-bold text-slate-900"></h3>
+                    <p id="toc-modal-meta" class="text-xs font-medium text-slate-500 mt-1"></p>
+                </div>
+                <button onclick="closeTocModal()" class="p-2 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+            <div id="toc-modal-body" class="p-6 overflow-y-auto custom-scrollbar space-y-4 text-sm text-slate-700 leading-relaxed"></div>
+            <div class="p-4 border-t border-slate-100 bg-slate-50 flex flex-wrap justify-between gap-2">
+                <button id="toc-modal-assessment-btn" onclick="closeTocModal(); openAssessmentLibrary();" class="hidden px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-900 text-sm font-bold transition">
+                    Mở Thư viện Bảng lượng giá
+                </button>
+                <button onclick="closeTocModal()" class="ml-auto px-5 py-2 rounded-xl bg-bluemed-600 hover:bg-bluemed-700 text-white text-sm font-semibold transition">Đóng</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL THƯ VIỆN PHỤ LỤC CÁC BẢNG LƯỢNG GIÁ -->
+    <div id="assessment-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-5 bg-slate-900/60 backdrop-blur-sm">
+        <div class="bg-slate-50 rounded-2xl max-w-6xl w-full max-h-[92vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden fade-in">
+            <div class="p-5 border-b border-slate-200 bg-gradient-to-r from-amber-50 via-white to-tealmed-50 flex items-start justify-between gap-4">
+                <div>
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800 mb-1.5">
+                        Phụ lục lâm sàng • QĐ 3553/2025
+                    </span>
+                    <h3 class="text-xl font-bold text-slate-900">Thư viện Phụ lục các Bảng lượng giá PHCN</h3>
+                    <p class="text-xs sm:text-sm text-slate-600 mt-0.5">Phân nhóm rõ ràng theo bệnh lý để tra cứu mục đích, đối tượng áp dụng và cách chấm điểm tóm tắt.</p>
+                </div>
+                <button onclick="closeAssessmentLibrary()" class="p-2 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-200/70 transition shrink-0">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+            <!-- Bộ lọc nhóm bệnh lý -->
+            <div class="px-5 py-3 bg-white border-b border-slate-200 flex flex-wrap gap-2" id="assessment-filters">
+                <button data-acat="all" class="acat-chip px-3 py-1.5 rounded-lg text-xs font-semibold bg-tealmed-600 text-white shadow-sm transition">Tất cả (33)</button>
+                <button data-acat="Thần kinh & Đột quỵ" class="acat-chip px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-tealmed-50 transition">Thần kinh & Đột quỵ</button>
+                <button data-acat="Nhi khoa, Bại não & Tự kỷ" class="acat-chip px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-tealmed-50 transition">Nhi khoa, Bại não & Tự kỷ</button>
+                <button data-acat="Cơ xương khớp & Chỉnh hình" class="acat-chip px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-tealmed-50 transition">Cơ xương khớp & Chỉnh hình</button>
+                <button data-acat="Tim mạch, Hô hấp & Người cao tuổi" class="acat-chip px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-tealmed-50 transition">Tim mạch, Hô hấp & Người cao tuổi</button>
+                <button data-acat="Tổn thương tủy sống & Tiết niệu" class="acat-chip px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-tealmed-50 transition">Tủy sống & Tiết niệu</button>
+            </div>
+            <div id="assessment-grid" class="p-5 overflow-y-auto custom-scrollbar grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 flex-1"></div>
+        </div>
+    </div>
+
+    <!-- MODAL CÔNG CỤ LƯỢNG GIÁ TƯƠNG TÁC (TOOL) -->
+    <div id="assessment-tool-modal" class="fixed inset-0 z-[60] hidden items-center justify-center p-2 sm:p-4 bg-slate-900/70 backdrop-blur-sm">
+        <div class="bg-slate-50 rounded-2xl max-w-4xl w-full max-h-[94vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden fade-in">
+            <!-- Header Tool -->
+            <div class="p-4 sm:p-5 border-b border-slate-200 bg-gradient-to-r from-tealmed-700 to-bluemed-600 text-white flex items-start justify-between gap-3">
+                <div>
+                    <span id="tool-ref" class="inline-block px-2.5 py-0.5 rounded-full text-xs font-bold bg-white/20 border border-white/30 mb-1"></span>
+                    <h3 id="tool-title" class="text-lg sm:text-xl font-bold leading-tight">Công cụ lượng giá</h3>
+                    <p id="tool-subtitle" class="text-xs text-tealmed-100 mt-0.5"></p>
+                </div>
+                <button onclick="closeAssessmentTool()" class="p-1.5 rounded-lg text-white/80 hover:text-white hover:bg-white/15 transition shrink-0">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+
+            <!-- Body Tool (Scrollable) -->
+            <div class="p-4 sm:p-6 overflow-y-auto custom-scrollbar space-y-5 flex-1">
+                <!-- 1. Thông tin bệnh nhân -->
+                <div class="bg-white rounded-xl p-4 border border-slate-200 shadow-sm">
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-tealmed-700 mb-3 flex items-center gap-1.5">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+                        1. Thông tin hành chính bệnh nhân
+                    </h4>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-sm">
+                        <div class="sm:col-span-2">
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">Họ và tên bệnh nhân</label>
+                            <input type="text" id="pt-name" placeholder="Nguyễn Văn A" class="w-full px-3 py-2 rounded-lg border border-slate-300 focus:ring-2 focus:ring-tealmed-500 focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">Mã BN / Hồ sơ</label>
+                            <input type="text" id="pt-id" placeholder="HS-2026-001" class="w-full px-3 py-2 rounded-lg border border-slate-300 focus:ring-2 focus:ring-tealmed-500 focus:outline-none">
+                        </div>
+                        <div class="grid grid-cols-2 gap-2">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">Tuổi</label>
+                                <input type="number" id="pt-age" min="0" max="120" placeholder="65" class="w-full px-3 py-2 rounded-lg border border-slate-300 focus:ring-2 focus:ring-tealmed-500 focus:outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">Giới tính</label>
+                                <select id="pt-gender" class="w-full px-2 py-2 rounded-lg border border-slate-300 bg-white focus:ring-2 focus:ring-tealmed-500 focus:outline-none">
+                                    <option value="Nam">Nam</option>
+                                    <option value="Nữ">Nữ</option>
+                                    <option value="Khác">Khác</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="sm:col-span-2">
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">Chẩn đoán lâm sàng</label>
+                            <input type="text" id="pt-dx" placeholder="Vd: Di chứng đột quỵ não, Bại não thể co cứng..." class="w-full px-3 py-2 rounded-lg border border-slate-300 focus:ring-2 focus:ring-tealmed-500 focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">Ngày lượng giá</label>
+                            <input type="date" id="pt-date" class="w-full px-3 py-2 rounded-lg border border-slate-300 focus:ring-2 focus:ring-tealmed-500 focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">Bác sĩ / KTV thực hiện</label>
+                            <input type="text" id="pt-assessor" placeholder="BS./KTV." class="w-full px-3 py-2 rounded-lg border border-slate-300 focus:ring-2 focus:ring-tealmed-500 focus:outline-none">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. Biểu mẫu nhập thông số động -->
+                <div class="bg-white rounded-xl p-4 border border-slate-200 shadow-sm">
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-bluemed-700 mb-3 flex items-center gap-1.5">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
+                        2. Nhập thông số & Chấm điểm lượng giá
+                    </h4>
+                    <div id="tool-form-fields" class="space-y-4"></div>
+                </div>
+
+                <!-- 3. Khung Kết quả tự động & Tư vấn lâm sàng -->
+                <div id="tool-result-box" class="rounded-xl p-4 sm:p-5 border-2 transition-all bg-slate-100 border-slate-200">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3 pb-3 border-b border-black/10">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-wider opacity-75">3. Kết quả lượng giá tự động</span>
+                            <h4 id="tool-score-display" class="text-2xl font-extrabold mt-0.5">—</h4>
+                        </div>
+                        <span id="tool-badge" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-white/90 shadow-sm self-start sm:self-center">Chưa đủ dữ liệu</span>
+                    </div>
+                    <div class="space-y-2 text-sm leading-relaxed">
+                        <p><strong>Ý nghĩa lâm sàng:</strong> <span id="tool-meaning">Nhập các thông số phía trên để hệ thống tự động phân loại.</span></p>
+                        <div class="p-3 rounded-lg bg-white/75 border border-black/5">
+                            <p class="font-bold text-xs uppercase tracking-wider mb-1 text-tealmed-800">Khuyến nghị can thiệp & Tư vấn PHCN (Tham chiếu QĐ 3109 & 3553)</p>
+                            <p id="tool-advice" class="text-slate-800 whitespace-pre-line text-xs sm:text-sm">—</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer / Nút xuất kết quả -->
+            <div class="p-3 sm:p-4 border-t border-slate-200 bg-white flex flex-wrap items-center justify-between gap-2">
+                <div class="flex flex-wrap gap-2">
+                    <button onclick="copyAssessmentReport()" class="px-3.5 py-2 rounded-xl bg-tealmed-600 hover:bg-tealmed-700 text-white text-xs sm:text-sm font-semibold shadow-sm transition flex items-center gap-1.5">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                        Sao chép kết quả
+                    </button>
+                    <button onclick="printAssessmentReport()" class="px-3.5 py-2 rounded-xl bg-bluemed-600 hover:bg-bluemed-700 text-white text-xs sm:text-sm font-semibold shadow-sm transition flex items-center gap-1.5">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+                        In / Xuất PDF
+                    </button>
+                    <button onclick="downloadAssessmentTxt()" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs sm:text-sm font-semibold shadow-sm transition flex items-center gap-1.5">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                        Tải file (.txt)
+                    </button>
+                </div>
+                <div class="flex gap-2">
+                    <button onclick="resetAssessmentTool()" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-semibold transition">Xóa làm lại</button>
+                    <button onclick="closeAssessmentTool()" class="px-4 py-2 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 text-xs sm:text-sm font-semibold transition">Đóng</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST THÔNG BÁO (thay thế alert) -->
+    <div id="toast-msg" class="fixed bottom-5 right-5 z-[70] hidden px-4 py-3 rounded-xl bg-slate-900 text-white text-sm font-medium shadow-xl border border-slate-700 fade-in"></div>
+
+    <!-- JAVASCRIPT DATA & LOGIC -->
+    <script>
+        // ==================== DỮ LIỆU 13 BỆNH LÝ (QĐ 3109/2014 & QĐ 3553/2025) ====================
+        const DISEASES = [
+            {
+                id: 'xo-hoa-cuc',
+                title: 'Xơ hóa cơ ức đòn chũm',
+                category: 'Nhi khoa',
+                source: 'QĐ 3109/2014, tr. 11–15',
+                qtktLink: 'QTKT 148 (tr. 525, QĐ 3553/2025)',
+                summary: 'Khối u cơ ức đòn chũm ở trẻ sơ sinh, gây nghiêng đầu về bên bệnh và xoay mặt về bên lành.',
+                keywords: 'vẹo cổ, xơ hóa cơ ức đòn chũm, KI, CaCl2, Galvanic, đai cổ mềm, QTKT 148',
+                sections: [
+                    { title: 'Dấu hiệu sớm & muộn', items: ['Sớm: Khối u chắc ở cơ ức đòn chũm (xuất hiện 2 tuần sau sinh), không đau, hạn chế xoay cổ.', 'Muộn (>1 tuổi): Mặt mất cân xứng, biến dạng cột sống cổ/ngực, vẹo cổ cố định.'] },
+                    { title: '3 bài tập vận động cốt lõi', items: ['1. Xoa day nhẹ nhàng khối xơ theo chiều kim đồng hồ.', '2. Kéo giãn thụ động cơ ức đòn chũm bên bệnh, giữ tối đa 30 giây/lần.', '3. Đặt trẻ nằm nghiêng, kích thích nhìn về phía bên bệnh để tự xoay cổ.'] },
+                    { title: 'Điện trị liệu & Chỉnh hình', items: ['Điện phân Galvanic dẫn thuốc KI hoặc CaCl2 (chỉ định trẻ > 3 tháng tuổi).', 'Đeo đai cổ mềm giữ tư thế đúng sau khi tập.'] },
+                    { title: 'Chỉ định phẫu thuật', items: ['Trẻ > 2 tuổi điều trị bảo tồn không hiệu quả hoặc biến dạng mặt rõ rệt.'] }
+                ],
+                safetyAlert: 'KHÔNG tập khi trẻ đang khóc, không tập ngay trước khi ăn (tránh sặc). Ngưng ngay lập tức nếu trẻ khó thở, tím tái hoặc kích thích quá mức.'
+            },
+            {
+                id: 'ban-chan-khoeo',
+                title: 'Bàn chân khoèo bẩm sinh',
+                category: 'Nhi khoa',
+                source: 'QĐ 3109/2014, tr. 16–21',
+                qtktLink: 'QTKT 126 (tr. 443, QĐ 3553/2025)',
+                summary: 'Biến dạng bẩm sinh gồm khép trước, vẹo trong, thuổng cổ chân và vòm cao. Điều trị chuẩn bằng phương pháp Ponsetti.',
+                keywords: 'khoèo bẩm sinh, Ponsetti, Dennis-Brown, X-quang, thoát vị tủy, giòn xương, QTKT 126, 17.136',
+                sections: [
+                    { title: 'Tiêu chuẩn X-quang đánh giá', items: ['Đo góc sên - gót (tư thế thẳng & nghiêng).', 'Đo góc sên - xương bàn ngón I / V.', 'Đo góc chày - gót.'] },
+                    { title: 'Bó bột Ponsetti & 6 bước kéo giãn', items: ['Chỉ định bó bột Ponsetti: trẻ < 18 tháng tuổi.', 'Áp dụng 6 bước kéo giãn thụ động sửa dần biến dạng: khép trước → vẹo trong → thuổng gót (có thể cắt gân gót kín).'] },
+                    { title: 'Nẹp Dennis-Brown', items: ['Đeo 23 giờ/ngày cho đến khi trẻ tự đứng và đi được.', 'Sau đó chuyển sang đeo ban đêm cho đến khi trẻ đạt 36 tháng tuổi để phòng tái phát.'] }
+                ],
+                safetyAlert: 'CHỐNG CHỈ ĐỊNH bó bột Ponsetti trên trẻ có thoát vị tủy lớn hoặc bệnh tạo xương bất toàn (giòn xương bẩm sinh).'
+            },
+            {
+                id: 'cong-veo-cot-song',
+                title: 'Cong vẹo cột sống',
+                category: 'Nhi khoa',
+                source: 'QĐ 3109/2014, tr. 22–28',
+                qtktLink: 'QTKT 150 (tr. 532, QĐ 3553/2025)',
+                summary: 'Biến dạng cong lệch cột sống trên mặt phẳng trán, lượng giá chuẩn bằng góc Cobb trên phim X-quang.',
+                keywords: 'Cobb, Boston, Milwaukee, Chêneau, kéo giãn cột sống, nẹp chỉnh hình, QTKT 150',
+                sections: [
+                    { title: 'Lượng giá & Vận động', items: ['Đo góc Cobb trên phim X-quang cột sống đứng.', 'Thực hiện 10 bài tập vận động chuyên biệt (tăng sức mạnh cơ bên lồi, kéo giãn cơ bên lõm, tập thở).'] },
+                    { title: 'Kéo giãn cột sống', items: ['Lưng: Trọng lượng kéo không quá 2/3 trọng lượng cơ thể.', 'Cổ: Trọng lượng kéo từ 10–15 kg (tùy thể trạng).'] },
+                    { title: 'Máng nẹp chỉnh hình & Phẫu thuật', items: ['Máng nẹp (Boston, Milwaukee, Chêneau): Chỉ định khi góc Cobb từ 25°–60°.', 'Phẫu thuật chỉnh hình: Chỉ định khi góc Cobb > 45° (hoặc tiến triển nhanh).'] }
+                ],
+                safetyAlert: 'CHỐNG CHỈ ĐỊNH mang máng nẹp chỉnh hình ở bệnh nhân > 22–25 tuổi (đã hết tuổi trưởng thành xương) hoặc góc Cobb > 60°.'
+            },
+            {
+                id: 'bai-nao',
+                title: 'Bại não (Thể co cứng & Múa vờn)',
+                category: 'Nhi khoa',
+                source: 'QĐ 3109/2014, tr. 29–44',
+                qtktLink: 'QTKT Thủy trị liệu, Điện trị liệu (QĐ 3553/2025)',
+                summary: 'Rối loạn vận động và tư thế do tổn thương não không tiến triển ở trẻ em. Cần sàng lọc động kinh trước khi dùng vật lý trị liệu.',
+                keywords: 'bại não, co cứng, múa vờn, động kinh, Galvanic, tử ngoại B, thủy trị liệu, Botulinum toxin A, Botox',
+                sections: [
+                    { title: 'Vận động trị liệu', items: ['Phá vỡ các phản xạ nguyên thủy, ức chế trương lực cơ bất thường.', 'Tập kiểm soát đầu cổ, thân mình, lẫy, ngồi, đứng và tập trên bóng trị liệu.'] },
+                    { title: 'Điện trị liệu & Tử ngoại B', items: ['Điện thấp tần Galvanic CaCl2 cổ/lưng, Galvanic ngược.', 'Tử ngoại B (280–315 nm) hỗ trợ chuyển hóa vitamin D.'] },
+                    { title: 'Thủy trị liệu & Botulinum toxin A', items: ['Thủy trị liệu: Nhiệt độ nước 36–38°C giúp thư giãn cơ.', 'Tiêm Botulinum toxin A (Botox): Chỉ định cho bại não thể co cứng khu trú.'] }
+                ],
+                safetyAlert: 'CHỐNG CHỈ ĐỊNH: Điện thấp tần/Galvanic (động kinh lâm sàng, co cứng nặng); Tử ngoại B (động kinh, lao phổi tiến triển, suy gan thận, chàm cấp); Thủy trị liệu (động kinh); Botulinum toxin A (thể múa vờn, nhẽo, thất điều).'
+            },
+            {
+                id: 'trat-khop-hang',
+                title: 'Trật khớp háng bẩm sinh',
+                category: 'Nhi khoa',
+                source: 'QĐ 3109/2014, tr. 74–78',
+                qtktLink: 'QTKT 128 (tr. 450, QĐ 3553/2025)',
+                summary: 'Bất thường phát triển ổ cối và chỏm xương đùi. Phát hiện sớm qua nghiệm pháp Barlow và Ortolani.',
+                keywords: 'trật khớp háng, Barlow, Ortolani, Hilgenreiner, Ombredanne, Hip Spica Cast, Pavlik, Freijka, QTKT 128',
+                sections: [
+                    { title: 'Chẩn đoán lâm sàng & X-quang', items: ['Nghiệm pháp Barlow (đẩy trật) và Ortolani (nắn vào có tiếng "lục cục").', 'X-quang: Vẽ đường Hilgenreiner, Ombredanne, đo chỉ số ổ cối và đường Shenton.'] },
+                    { title: 'Nẹp & Bó bột chỉnh hình', items: ['Nẹp Pavlik Harness / Freijka: Dùng cho trẻ sơ sinh và nhũ nhi nhỏ.', 'Bó bột Hip Spica Cast: Chỉ định khi trẻ < 6 tháng tuổi (hoặc sau nắn chỉnh).'] }
+                ],
+                safetyAlert: 'CHỐNG CHỈ ĐỊNH bó bột Hip Spica Cast cho trẻ > 36 tháng tuổi hoặc trẻ có đa dị tật nặng.'
+            },
+            {
+                id: 'tu-ky-adhd',
+                title: 'Tự kỷ & Tăng động giảm chú ý (ADHD)',
+                category: 'Nhi khoa',
+                source: 'QĐ 3109/2014, tr. 79–91',
+                qtktLink: 'QTKT 163, 172–174 (QĐ 3553/2025)',
+                summary: 'Rối loạn phát triển thần kinh ở trẻ em. Lượng giá mức độ tự kỷ chuẩn bằng thang điểm CARS.',
+                keywords: 'tự kỷ, ADHD, CARS, ABA, mô hình ABC, điều hòa cảm giác, ngôn ngữ trị liệu, QTKT 163, 172',
+                sections: [
+                    { title: 'Thang điểm CARS đánh giá Tự kỷ', items: ['15–30 điểm: Không có dấu hiệu tự kỷ.', '31–36 điểm: Tự kỷ mức độ nhẹ đến vừa.', '37–60 điểm: Tự kỷ mức độ nặng.'] },
+                    { title: 'Can thiệp PHCN đa mô thức', items: ['Phân tích hành vi ứng dụng (ABA) theo mô hình ABC (Antecedent - Behavior - Consequence).', 'Trị liệu ngôn ngữ, hoạt động trị liệu, trị liệu chơi và điều hòa cảm giác.'] }
+                ],
+                safetyAlert: 'Cần phối hợp chặt chẽ giữa bác sĩ, chuyên viên âm ngữ/hoạt động trị liệu và gia đình; tránh các phương pháp chưa được kiểm chứng.'
+            },
+            {
+                id: 'tk-ngoai-bien',
+                title: 'Tổn thương TK ngoại biên chi trên (Quay - Giữa - Trụ)',
+                category: 'Thần kinh & Cột sống',
+                source: 'QĐ 3109/2014, tr. 92–105',
+                qtktLink: 'QTKT FES, Điện xung, Nẹp (QĐ 3553/2025)',
+                summary: 'Tổn thương dây thần kinh chi trên gây mất cảm giác và liệt vận động đặc trưng. Phân độ theo Seddon.',
+                keywords: 'thần kinh quay, giữa, trụ, bàn tay rũ cổ cò, bàn tay khỉ, vuốt trụ, Tinel, Phalen, Froment, Seddon, DASH',
+                sections: [
+                    { title: 'Dấu hiệu lâm sàng đặc trưng', items: ['TK Quay: Bàn tay rũ cổ cò.', 'TK Giữa (Hội chứng ống cổ tay): Bàn tay khỉ / giảng đạo, nghiệm pháp Tinel và Phalen (+).', 'TK Trụ: Bàn tay vuốt trụ, dấu hiệu Froment (+).'] },
+                    { title: 'Phân độ Seddon & Thái độ xử trí', items: ['Độ 1 (Neuropraxia): Bảo tồn, nẹp chức năng, điện trị liệu.', 'Độ 2 (Axonotmesis): Theo dõi phục hồi, bảo tồn kết hợp tập vận động.', 'Độ 3 (Neurotmesis): Chỉ định phẫu thuật nối thần kinh + PHCN sau mổ.'] },
+                    { title: 'Thang lượng giá', items: ['Sử dụng thang điểm DASH lượng giá chức năng chi trên.'] }
+                ],
+                safetyAlert: 'Tránh gây bỏng nhiệt/điện trên vùng da bị mất cảm giác do tổn thương thần kinh.'
+            },
+            {
+                id: 'viem-quanh-khop-vai',
+                title: 'Viêm quanh khớp vai & Sau mổ chóp xoay',
+                category: 'Cơ xương khớp & Chấn thương',
+                source: 'QĐ 3109/2014, tr. 106–112',
+                qtktLink: 'QTKT 17.1, 17.8, 17.11, 17.18 (QĐ 3553/2025)',
+                summary: 'Đau và hạn chế vận động khớp vai gồm 3 thể lâm sàng. Có phác đồ 4 giai đoạn rõ ràng sau phẫu thuật chóp xoay.',
+                keywords: 'viêm quanh khớp vai, chóp xoay, Codman, parafin, hồng ngoại, sóng ngắn, siêu âm',
+                sections: [
+                    { title: '3 thể lâm sàng & Vật lý trị liệu', items: ['Các thể: Đơn thuần, Giả liệt, Đông cứng khớp vai.', 'Nhiệt nóng: Parafin, hồng ngoại, sóng ngắn, siêu âm trị liệu.', 'Điện phân dẫn thuốc và bài tập đong đưa Codman.'] },
+                    { title: 'Phác đồ 4 giai đoạn sau mổ chóp xoay', items: ['Tuần 1: Đeo đai, kiểm soát đau/phù nề, vận động cổ tay/bàn tay.', 'Tuần 2–5: Tập vận động thụ động có kiểm soát.', 'Tuần 5–8: Tập chủ động có trợ giúp và chủ động.', 'Tuần 8–12: Tập mạnh cơ tăng tiến và trở lại sinh hoạt.'] }
+                ],
+                safetyAlert: 'Không kéo giãn cưỡng bức khớp vai trong giai đoạn cấp đau nhiều hoặc ngay sau phẫu thuật khâu chóp xoay.'
+            },
+            {
+                id: 'thoai-hoa-thoat-vi',
+                title: 'Thoái hóa & Thoát vị đĩa đệm cổ / thắt lưng',
+                category: 'Thần kinh & Cột sống',
+                source: 'QĐ 3109/2014, tr. 189–195, 207–209',
+                qtktLink: 'QTKT 17.26 Kéo giãn cột sống (QĐ 3553/2025)',
+                summary: 'Bệnh lý cột sống phổ biến gây đau khu trú hoặc lan theo rễ thần kinh, cần sàng lọc cờ đỏ chèn ép tủy.',
+                keywords: 'thoái hóa cột sống, thoát vị đĩa đệm, Natrisalicylat, siêu âm dẫn thuốc, kéo giãn, Glucosamine',
+                sections: [
+                    { title: 'Các hội chứng lâm sàng', items: ['Hội chứng cột sống (đau, co cơ cạnh sống, hạn chế tầm vận động).', 'Hội chứng rễ thần kinh (đau lan, tê bì, yếu cơ theo khoanh tủy).', 'Hội chứng động mạch đốt sống (vùng cổ) hoặc chèn ép tủy (cờ đỏ).'] },
+                    { title: 'Điều trị VLTL & Thuốc', items: ['Nhiệt trị liệu, Điện phân Natrisalicylat 3%, Siêu âm dẫn thuốc.', 'Kéo giãn cột sống cổ/thắt lưng khi qua giai đoạn cấp và không có cờ đỏ.', 'Thuốc giảm đau theo bậc WHO & Glucosamine 1500mg/ngày.'] }
+                ],
+                safetyAlert: 'KHÔNG kéo giãn cột sống khi có dấu hiệu chèn ép tủy (rối loạn cơ tròn, liệt tăng nhanh), loãng xương nặng, hoặc u/lao cột sống.'
+            },
+            {
+                id: 'ton-thuong-tuy-song',
+                title: 'Tổn thương tủy sống cổ & lưng-thắt lưng',
+                category: 'Thần kinh & Cột sống',
+                source: 'QĐ 3109/2014, tr. 196–206',
+                qtktLink: 'QTKT PNF, Dụng cụ chỉnh hình (QĐ 3553/2025)',
+                summary: 'Tổn thương nặng gây liệt vận động và mất cảm giác dưới mức tổn thương. Phân loại chuẩn theo thang ASIA.',
+                keywords: 'tổn thương tủy sống, ASIA, KAFO, AFO, chống loét, bàng quang thần kinh',
+                sections: [
+                    { title: 'Nguyên tắc chung & Phòng biến chứng', items: ['Phân loại tổn thương theo thang ASIA (A–E).', 'Phòng chống loét tỳ đè (lăn trở mỗi 2 giờ), phục hồi tiết niệu (bàng quang thần kinh) và ruột.'] },
+                    { title: 'Bài tập & Dụng cụ theo mức tổn thương', items: ['C4: Kiểm soát đầu cổ, thở máy/trợ thở.', 'C4–C6: Dùng dụng cụ trợ giúp bàn tay, xe lăn điện.', 'C7–T1: Tự di chuyển trên xe lăn tay, độc lập sinh hoạt cơ bản.', 'T2–T9: Đứng/đi trong thanh song song có trợ giúp.', 'T10–L1: Đi lại với nẹp dài KAFO.', 'L2–S5: Đi lại với nẹp dưới gối AFO.'] }
+                ],
+                safetyAlert: 'Cảnh giác cơn tăng huyết áp tự động (Autonomic Dysreflexia) ở bệnh nhân tổn thương tủy trên mức T6.'
+            },
+            {
+                id: 'sau-mo-acl-pcl',
+                title: 'Sau mổ tái tạo dây chằng chéo (ACL & PCL)',
+                category: 'Cơ xương khớp & Chấn thương',
+                source: 'QĐ 3109/2014, tr. 159–166',
+                qtktLink: 'QTKT Vận động sau mổ khớp gối (QĐ 3553/2025)',
+                summary: 'Phác đồ phục hồi chức năng theo từng mốc thời gian từ Ngày 1–2 đến Tháng 7 nhằm đảm bảo độ vững và tầm vận động khớp gối.',
+                keywords: 'ACL, PCL, dây chằng chéo trước, dây chằng chéo sau, gấp gối, nẹp gối',
+                sections: [
+                    { title: 'Lộ trình mốc tập luyện chi tiết', items: ['Ngày 1–2: Chườm lạnh, gồng cơ tứ đầu, gấp gối thụ động nhẹ.', 'Tuần 1–2: Đạt gấp gối 60°–90°, chịu trọng lượng 50%.', 'Tuần 3–6: Đạt gấp gối 120°, chịu trọng lượng 100%, tập bỏ nẹp/nạng.', 'Tháng 3–4: Tập mạnh cơ tăng tiến, đạp xe, chạy nhẹ đường thẳng.', 'Tháng 7 trở đi: Quay lại các môn thể thao đối kháng.'] }
+                ],
+                safetyAlert: 'Tuân thủ đúng mốc gấp gối và chịu lực theo chỉ định phẫu thuật viên; tránh xoay vặn gối sớm.'
+            },
+            {
+                id: 'thay-khop-hang-goi',
+                title: 'Sau mổ thay khớp háng & thay khớp gối',
+                category: 'Cơ xương khớp & Chấn thương',
+                source: 'QĐ 3109/2014, tr. 148–151, 178–181',
+                qtktLink: 'QTKT Tập đi với khung/nạng (QĐ 3553/2025)',
+                summary: 'Tập vận động sớm ngay sau mổ nhưng phải tuân thủ nghiêm ngặt các tư thế phòng ngừa trật khớp nhân tạo.',
+                keywords: 'thay khớp háng, thay khớp gối, Spiron, không gấp háng quá 90, không xoay trong',
+                sections: [
+                    { title: 'Thay khớp háng: Lưu ý Nên / Không nên', items: ['KHÔNG gấp háng quá 90°.', 'KHÔNG xoay trong khớp háng, KHÔNG bắt chéo chân.', 'KHÔNG ngồi xổm hoặc ghế quá thấp.', 'Lưu ý đặc biệt với loại khớp háng cán vặn Spiron theo chỉ dẫn phẫu thuật viên.'] },
+                    { title: 'Thay khớp gối', items: ['Tập gồng cơ tứ đầu, gấp duỗi gối sớm.', 'KHÔNG đứng quá lâu.', 'KHÔNG lấy chân mổ làm trụ chịu toàn bộ lực sớm.'] }
+                ],
+                safetyAlert: 'CẢNH BÁO TRẬT KHỚP: Tuân thủ tuyệt đối quy tắc "3 KHÔNG" sau thay khớp háng (không gấp >90°, không khép quá đường giữa, không xoay trong).'
+            },
+            {
+                id: 'vo-xuong-banh-che',
+                title: 'Vỡ xương bánh chè',
+                category: 'Cơ xương khớp & Chấn thương',
+                source: 'QĐ 3109/2014, tr. 170–173',
+                qtktLink: 'QTKT 17.1 Sóng ngắn (CHỐNG CHỈ ĐỊNH)',
+                summary: 'Chấn thương khớp gối thường được phẫu thuật kết hợp xương bằng buộc vòng chỉ thép (tension band wiring).',
+                keywords: 'vỡ xương bánh chè, vòng chỉ thép, sóng ngắn, chống chỉ định tuyệt đối',
+                sections: [
+                    { title: 'Mục tiêu phục hồi chức năng', items: ['Kiểm soát phù nề, đau sau mổ.', 'Duy trì sức mạnh cơ tứ đầu đùi và phục hồi tầm vận động gấp duỗi khớp gối an toàn.'] }
+                ],
+                safetyAlert: 'CHỐNG CHỈ ĐỊNH TUYỆT ĐỐI dùng SÓNG NGẮN đối với bệnh nhân phẫu thuật buộc vòng chỉ thép (nguy cơ bỏng mô sâu do kim loại hấp thụ nhiệt!).'
+            }
+        ];
+
+        // ==================== DỮ LIỆU CÂY QUYẾT ĐỊNH TƯƠNG TÁC ====================
+        const TREES = {
+            spine: {
+                title: 'Tiếp cận Đau cột sống cổ / thắt lưng (Thoái hóa & Thoát vị đĩa đệm)',
+                source: 'QĐ 3109/2014, tr. 189–195, 207–209',
+                steps: {
+                    start: {
+                        question: 'Bước 1: Bệnh nhân có dấu hiệu "Cờ đỏ" / Chèn ép tủy (rối loạn cơ tròn, liệt tăng nhanh, sốt, sụt cân, chấn thương mạnh) không?',
+                        options: [
+                            { label: 'CÓ dấu hiệu chèn ép tủy / cờ đỏ', next: 'red_flag', style: 'rose' },
+                            { label: 'KHÔNG có dấu hiệu cờ đỏ', next: 'stage', style: 'teal' }
+                        ]
+                    },
+                    red_flag: {
+                        result: true,
+                        type: 'danger',
+                        title: 'CẢNH BÁO ĐỎ: Chống chỉ định kéo giãn & VLTL tại chỗ',
+                        desc: 'Cần chuyển khám chuyên khoa Ngoại thần kinh / Chấn thương chỉnh hình khẩn cấp để chụp MRI và xử trí giải ép. Tuyệt đối KHÔNG kéo giãn cột sống hoặc nắn bẻ.',
+                        source: 'QĐ 3109/2014, tr. 189–195'
+                    },
+                    stage: {
+                        question: 'Bước 2: Giai đoạn đau hiện tại của bệnh nhân là gì?',
+                        options: [
+                            { label: 'Cấp tính (đau dữ dội, co cứng cơ nhiều)', next: 'acute', style: 'amber' },
+                            { label: 'Sau cấp / Mạn tính', next: 'chronic', style: 'teal' }
+                        ]
+                    },
+                    acute: {
+                        result: true,
+                        type: 'info',
+                        title: 'Phác đồ Giai đoạn Cấp tính',
+                        desc: '• Nghỉ ngơi tương đối trên giường cứng, tránh mang vác nặng.\n• Thuốc giảm đau kháng viêm theo bậc WHO.\n• Nhiệt nóng nhẹ/lạnh giảm đau, điện xung/điện phân Natrisalicylat 3%.\n• Chưa kéo giãn cột sống lực lớn khi cơ đang co cứng cấp.',
+                        source: 'QĐ 3109/2014, tr. 191–194'
+                    },
+                    chronic: {
+                        result: true,
+                        type: 'success',
+                        title: 'Phác đồ Giai đoạn Sau cấp / Mạn tính',
+                        desc: '• Vật lý trị liệu: Nhiệt trị liệu, Điện phân Natrisalicylat 3%, Siêu âm dẫn thuốc.\n• Kéo giãn cột sống (QTKT 17.26): Lưng ≤ 2/3 trọng lượng cơ thể; Cổ 10–15 kg.\n• Bài tập mạnh cơ lõi/cạnh sống, giáo dục tư thế đúng.\n• Có thể kết hợp Glucosamine 1500mg/ngày.',
+                        source: 'QĐ 3109/2014 & QTKT 17.26 (QĐ 3553/2025)'
+                    }
+                }
+            },
+            cp: {
+                title: 'Tiếp cận điều trị Vật lý trị liệu & Thuốc ở Trẻ Bại não',
+                source: 'QĐ 3109/2014, tr. 29–44',
+                steps: {
+                    start: {
+                        question: 'Bước 1: Thể lâm sàng chính của trẻ bại não là gì?',
+                        options: [
+                            { label: 'Thể co cứng', next: 'spastic_epilepsy', style: 'teal' },
+                            { label: 'Thể múa vờn / Thể nhẽo / Thất điều', next: 'other_epilepsy', style: 'blue' }
+                        ]
+                    },
+                    spastic_epilepsy: {
+                        question: 'Bước 2 (Thể co cứng): Trẻ CÓ cơn động kinh trên lâm sàng không?',
+                        options: [
+                            { label: 'CÓ động kinh trên lâm sàng', next: 'spastic_yes', style: 'rose' },
+                            { label: 'KHÔNG có động kinh', next: 'spastic_no', style: 'teal' }
+                        ]
+                    },
+                    spastic_yes: {
+                        result: true,
+                        type: 'danger',
+                        title: 'CẢNH BÁO AN TOÀN (Thể co cứng + Động kinh)',
+                        desc: '• CHỐNG CHỈ ĐỊNH: Điện thấp tần Galvanic, Thủy trị liệu (36–38°C), Tử ngoại B.\n• ĐƯỢC CHỈ ĐỊNH: Vận động trị liệu (phá vỡ phản xạ nguyên thủy, kiểm soát đầu cổ/thân mình, tập bóng), cân nhắc tiêm Botulinum toxin A (Botox) cho co cứng khu trú.',
+                        source: 'QĐ 3109/2014, tr. 34–42'
+                    },
+                    spastic_no: {
+                        result: true,
+                        type: 'success',
+                        title: 'Phác đồ đầy đủ (Thể co cứng, không động kinh)',
+                        desc: '• Vận động trị liệu + tập trên bóng.\n• Điện thấp tần Galvanic CaCl2 cổ/lưng, Galvanic ngược.\n• Thủy trị liệu nước ấm 36–38°C, Tử ngoại B (280–315 nm) nếu không có chống chỉ định khác.\n• Cân nhắc Botulinum toxin A cho co cứng khu trú.',
+                        source: 'QĐ 3109/2014, tr. 34–42'
+                    },
+                    other_epilepsy: {
+                        question: 'Bước 2 (Thể múa vờn / nhẽo / thất điều): Trẻ CÓ động kinh trên lâm sàng không?',
+                        options: [
+                            { label: 'CÓ động kinh trên lâm sàng', next: 'other_yes', style: 'rose' },
+                            { label: 'KHÔNG có động kinh', next: 'other_no', style: 'teal' }
+                        ]
+                    },
+                    other_yes: {
+                        result: true,
+                        type: 'danger',
+                        title: 'CHỐNG CHỈ ĐỊNH ĐA PHƯƠNG THỨC',
+                        desc: '• CHỐNG CHỈ ĐỊNH: Botulinum toxin A (do thể múa vờn/nhẽo/thất điều), Điện thấp tần Galvanic, Thủy trị liệu, Tử ngoại B (do động kinh).\n• Tập trung vào: Vận động trị liệu tăng kiểm soát tư thế, dụng cụ trợ giúp và hoạt động trị liệu.',
+                        source: 'QĐ 3109/2014, tr. 34–44'
+                    },
+                    other_no: {
+                        result: true,
+                        type: 'info',
+                        title: 'Lưu ý: Chống chỉ định Botox',
+                        desc: '• CHỐNG CHỈ ĐỊNH tiêm Botulinum toxin A (vì không phải thể co cứng).\n• ĐƯỢC CHỈ ĐỊNH: Vận động trị liệu, kiểm soát tư thế, tập trên bóng, có thể cân nhắc thủy trị liệu 36–38°C và tử ngoại B nếu không có chống chỉ định toàn thân.',
+                        source: 'QĐ 3109/2014, tr. 34–44'
+                    }
+                }
+            },
+            nerve: {
+                title: 'Tiếp cận Tổn thương thần kinh ngoại biên chi trên (Quay / Giữa / Trụ)',
+                source: 'QĐ 3109/2014, tr. 92–105',
+                steps: {
+                    start: {
+                        question: 'Bước 1: Đánh giá phân độ tổn thương theo Seddon (dựa trên lâm sàng & điện cơ)?',
+                        options: [
+                            { label: 'Độ 1 (Neuropraxia) hoặc Độ 2 (Axonotmesis)', next: 'seddon_12', style: 'teal' },
+                            { label: 'Độ 3 (Neurotmesis - đứt hoàn toàn)', next: 'seddon_3', style: 'rose' }
+                        ]
+                    },
+                    seddon_12: {
+                        result: true,
+                        type: 'success',
+                        title: 'Hướng xử trí: Điều trị BẢO TỒN',
+                        desc: '• Đeo nẹp chức năng đúng tư thế (ngừa co rút biến dạng bàn tay rũ cổ cò / vuốt trụ).\n• Điện xung kích thích cơ (chống teo cơ) & bảo vệ vùng da mất cảm giác.\n• Tập vận động thụ động duy trì tầm khớp → chuyển sang chủ động khi có tái phân bố thần kinh.\n• Theo dõi bằng thang điểm DASH.',
+                        source: 'QĐ 3109/2014, tr. 92–105'
+                    },
+                    seddon_3: {
+                        result: true,
+                        type: 'danger',
+                        title: 'Hướng xử trí: PHẪU THUẬT + PHCN sau mổ',
+                        desc: '• Chuyển Ngoại khoa phẫu thuật nối dây thần kinh.\n• Sau mổ: Bất động nẹp bảo vệ mối nối đúng thời gian quy định của phẫu thuật viên.\n• Giai đoạn phục hồi: Tập vận động dần, tái giáo dục cảm giác, kích thích điện khi có chỉ định và lượng giá bằng thang DASH.',
+                        source: 'QĐ 3109/2014, tr. 92–105'
+                    }
+                }
+            }
+        };
+
+        // ==================== DỮ LIỆU CHỈ ĐỊNH - CHỐNG CHỈ ĐỊNH ====================
+        const SAFETY_DATA = [
+            { name: 'Điện thấp tần / Galvanic (CaCl2, KI)', group: 'VLTL', ind: 'Xơ hóa cơ ức đòn chũm (>3 tháng), Bại não', contra: 'TUYỆT ĐỐI: Trẻ bại não có động kinh lâm sàng, co cứng nặng.', src: 'QĐ 3109/2014, tr. 14, 38' },
+            { name: 'Thủy trị liệu (36–38°C)', group: 'VLTL', ind: 'Bại não giảm trương lực cơ, thư giãn', contra: 'TUYỆT ĐỐI: Trẻ bại não có động kinh lâm sàng.', src: 'QĐ 3109/2014, tr. 40' },
+            { name: 'Tử ngoại B (280–315 nm)', group: 'VLTL', ind: 'Hỗ trợ chuyển hóa Ca/Vit D ở trẻ bại não', contra: 'TUYỆT ĐỐI: Động kinh, lao phổi tiến triển, suy gan thận, chàm cấp.', src: 'QĐ 3109/2014, tr. 39' },
+            { name: 'Sóng ngắn (Shortwave)', group: 'VLTL', ind: 'Viêm quanh khớp vai, thoái hóa khớp', contra: 'TUYỆT ĐỐI: Bệnh nhân vỡ xương bánh chè có phẫu thuật buộc vòng chỉ thép (kim loại).', src: 'QĐ 3109/2014, tr. 172' },
+            { name: 'Kéo giãn cột sống cổ / thắt lưng', group: 'Vận động', ind: 'Thoái hóa, thoát vị đĩa đệm giai đoạn sau cấp', contra: 'Cảnh báo lực: Lưng ≤ 2/3 trọng lượng cơ thể, Cổ 10–15 kg. CCĐ: Chèn ép tủy.', src: 'QĐ 3109/2014, tr. 26, 193' },
+            { name: 'Tập vận động xơ hóa cơ ức đòn chũm', group: 'Vận động', ind: 'Trẻ xơ hóa cơ ức đòn chũm', contra: 'KHÔNG tập khi trẻ đang khóc, trước khi ăn. Ngưng ngay nếu khó thở/tím tái.', src: 'QĐ 3109/2014, tr. 15' },
+            { name: 'Bó bột Ponsetti', group: 'Chỉnh hình', ind: 'Bàn chân khoèo bẩm sinh (< 18 tháng)', contra: 'TUYỆT ĐỐI: Thoát vị tủy lớn, bệnh giòn xương bẩm sinh.', src: 'QĐ 3109/2014, tr. 18' },
+            { name: 'Bó bột Hip Spica Cast', group: 'Chỉnh hình', ind: 'Trật khớp háng bẩm sinh (< 6 tháng)', contra: 'TUYỆT ĐỐI: Trẻ > 36 tháng tuổi hoặc đa dị tật nặng.', src: 'QĐ 3109/2014, tr. 76' },
+            { name: 'Máng nẹp chỉnh hình (Boston/Milwaukee)', group: 'Chỉnh hình', ind: 'Cong vẹo cột sống Cobb 25°–60°', contra: 'TUYỆT ĐỐI: Bệnh nhân > 22–25 tuổi hoặc góc Cobb > 60°.', src: 'QĐ 3109/2014, tr. 27' },
+            { name: 'Tiêm Botulinum toxin A (Botox)', group: 'Thuốc', ind: 'Bại não thể co cứng khu trú', contra: 'TUYỆT ĐỐI: Bại não thể múa vờn, thể nhẽo, thể thất điều.', src: 'QĐ 3109/2014, tr. 43' }
+        ];
+
+        // ==================== DỮ LIỆU ĐỐI CHIẾU QTKT (QĐ 3553/2025) ====================
+        const QTKT_DATA = [
+            { code: '17.1', stt: '—', name: 'Điều trị bằng sóng ngắn', group: 'Điện - Nhiệt', note: 'CCĐ trên bệnh nhân có kim loại (vòng chỉ thép bánh chè)', page: 'QĐ 3553/2025' },
+            { code: '17.5', stt: '—', name: 'Điều trị bằng dòng điện một chiều đều (Galvanic)', group: 'Điện trị liệu', note: 'Liên kết Xơ hóa cơ ức đòn chũm & Bại não', page: 'QĐ 3553/2025' },
+            { code: '17.6', stt: '—', name: 'Điều trị bằng điện phân dẫn thuốc', group: 'Điện trị liệu', note: 'Dẫn KI, CaCl2, Natrisalicylat 3%', page: 'QĐ 3553/2025' },
+            { code: '17.7', stt: '—', name: 'Điều trị bằng dòng điện xung', group: 'Điện trị liệu', note: 'Giảm đau, kích thích cơ tổn thương TK ngoại biên', page: 'QĐ 3553/2025' },
+            { code: '17.8', stt: '—', name: 'Điều trị bằng siêu âm', group: 'Nhiệt - Siêu âm', note: 'Viêm quanh khớp vai, thoát vị đĩa đệm', page: 'QĐ 3553/2025' },
+            { code: '17.11', stt: '—', name: 'Điều trị bằng tia hồng ngoại', group: 'Nhiệt - Ánh sáng', note: 'Giãn cơ, giảm đau trước tập vận động', page: 'QĐ 3553/2025' },
+            { code: '17.18', stt: '—', name: 'Điều trị bằng parafin', group: 'Nhiệt nóng', note: 'Viêm quanh khớp vai, cứng khớp sau chấn thương', page: 'QĐ 3553/2025' },
+            { code: '17.22', stt: '—', name: 'Thủy trị liệu toàn thân', group: 'Thủy trị liệu', note: 'Bại não (36–38°C); CCĐ động kinh', page: 'QĐ 3553/2025' },
+            { code: '17.26', stt: '—', name: 'Kéo giãn cột sống bằng máy', group: 'Cơ học', note: 'Thoái hóa/thoát vị đĩa đệm; CCĐ chèn ép tủy', page: 'QĐ 3553/2025' },
+            { code: '17.60–17.62', stt: '—', name: 'Kỹ thuật tạo thuận cảm thụ bản thể thần kinh cơ (PNF)', group: 'Vận động trị liệu', note: 'Phục hồi chức năng thần kinh & tủy sống', page: 'QĐ 3553/2025' },
+            { code: '17.136', stt: 'QTKT 126', name: 'Bó bột Ponsetti điều trị bàn chân khoèo', group: 'Chỉnh hình Nhi', note: 'Liên kết bệnh Bàn chân khoèo bẩm sinh', page: 'tr. 443' },
+            { code: '17.138', stt: 'QTKT 128', name: 'Bó bột Hip Spica Cast điều trị trật khớp háng', group: 'Chỉnh hình Nhi', note: 'Liên kết bệnh Trật khớp háng bẩm sinh', page: 'tr. 450' },
+            { code: '—', stt: 'QTKT 148', name: 'Kỹ thuật PHCN xơ hóa cơ ức đòn chũm', group: 'Nhi khoa', note: 'Liên kết QĐ 3109/2014 tr. 11–15', page: 'tr. 525' },
+            { code: '—', stt: 'QTKT 150', name: 'Kỹ thuật PHCN cong vẹo cột sống', group: 'Chỉnh hình Nhi', note: 'Liên kết QĐ 3109/2014 tr. 22–28', page: 'tr. 532' },
+            { code: '—', stt: 'QTKT 163, 172–174', name: 'Can thiệp trẻ Tự kỷ & ADHD (ABA, cảm giác, âm ngữ)', group: 'Nhi khoa', note: 'Liên kết QĐ 3109/2014 tr. 79–91', page: 'QĐ 3553/2025' },
+            { code: '17.157', stt: '—', name: 'Kích thích từ trường xuyên sọ (TMS) & FES', group: 'Kỹ thuật cao', note: 'Phục hồi thần kinh trung ương & ngoại biên', page: 'QĐ 3553/2025' }
+        ];
+
+        // ==================== DỮ LIỆU MỤC LỤC 204 QTKT (QĐ 3553/2025) ====================
+        const TOC_GROUP_NAMES = {
+            '1': 'Nhóm 1: Vật lý trị liệu',
+            '2': 'Nhóm 2: Vận động trị liệu, Tư thế & Dụng cụ tập',
+            '3': 'Nhóm 3: Hô hấp trị liệu',
+            '4': 'Nhóm 4: Hoạt động trị liệu (ADL) & Ngôn ngữ trị liệu',
+            '5': 'Nhóm 5: Lượng giá chức năng & Chẩn đoán',
+            '6': 'Nhóm 6: Can thiệp chuyên sâu, Tủy sống, Da/Sẹo/Loét & Bó bột/Nẹp'
+        };
+
+        const TOC_DATA = [
+            // Nhóm 1: Vật lý trị liệu
+            { stt: '1', name: 'Điều trị bằng sóng ngắn', group: '1', page: '30', note: 'Chống chỉ định tuyệt đối trên bệnh nhân có kim loại cấy ghép (vd: vòng chỉ thép xương bánh chè).' },
+            { stt: '2', name: 'Điều trị bằng sóng cực ngắn', group: '1', page: '33' },
+            { stt: '3', name: 'Điều trị bằng vi sóng', group: '1', page: '36' },
+            { stt: '4', name: 'Điều trị bằng từ trường', group: '1', page: '39' },
+            { stt: '5', name: 'Điều trị bằng dòng điện một chiều đều', group: '1', page: '41' },
+            { stt: '6', name: 'Điều trị bằng điện phân dẫn thuốc', group: '1', page: '44', note: 'Thường dẫn KI, CaCl2 (xơ hóa cơ, bại não) hoặc Natrisalicylat 3% (thoái hóa cột sống).' },
+            { stt: '7', name: 'Điều trị bằng các dòng điện xung', group: '1', page: '48' },
+            { stt: '8', name: 'Điều trị bằng siêu âm', group: '1', page: '50' },
+            { stt: '9', name: 'Điều trị bằng sóng xung kích', group: '1', page: '52' },
+            { stt: '10', name: 'Điều trị bằng dòng giao thoa', group: '1', page: '54' },
+            { stt: '11', name: 'Điều trị bằng tia hồng ngoại', group: '1', page: '57' },
+            { stt: '12', name: 'Điều trị bằng laser công suất thấp', group: '1', page: '59' },
+            { stt: '13', name: 'Đo liều sinh học trong điều trị tia tử ngoại', group: '1', page: '61' },
+            { stt: '14', name: 'Điều trị bằng tia tử ngoại tại chỗ', group: '1', page: '64' },
+            { stt: '15', name: 'Điều trị bằng tia tử ngoại toàn thân', group: '1', page: '67' },
+            { stt: '16', name: 'Điều trị bằng nhiệt nóng (chườm nóng)', group: '1', page: '70' },
+            { stt: '17', name: 'Điều trị bằng nhiệt lạnh (chườm lạnh)', group: '1', page: '72' },
+            { stt: '18', name: 'Điều trị bằng parafin', group: '1', page: '74' },
+            { stt: '19', name: 'Điều trị bằng bồn xoáy hoặc bể sục', group: '1', page: '77' },
+            { stt: '20', name: 'Điều trị bằng xông hơi (tắm hơi)', group: '1', page: '79' },
+            { stt: '21', name: 'Điều trị bằng tia nước áp lực cao', group: '1', page: '81' },
+            { stt: '22', name: 'Thủy trị liệu toàn thân (bể bơi, bồn ngâm)', group: '1', page: '83', note: 'Bại não 36–38°C; Chống chỉ định tuyệt đối trẻ có động kinh lâm sàng.' },
+            { stt: '23', name: 'Điều trị bằng nước khoáng', group: '1', page: '88' },
+            { stt: '24', name: 'Điều trị bằng oxy cao áp', group: '1', page: '90' },
+            { stt: '25', name: 'Điều trị bằng máy kéo giãn cột sống', group: '1', page: '95' },
+            { stt: '26', name: 'Điều trị bằng điện trường cao áp', group: '1', page: '97' },
+            { stt: '27', name: 'Điều trị bằng ion tĩnh điện', group: '1', page: '99' },
+            { stt: '28', name: 'Điều trị bằng tĩnh điện trường', group: '1', page: '102' },
+            { stt: '126', name: 'Điều trị bằng từ trường xuyên sọ', group: '1', page: '460' },
+            { stt: '127', name: 'Điều trị bằng điện vi dòng', group: '1', page: '465' },
+            { stt: '128', name: 'Điều trị bằng laser công suất thấp vào điểm vận động và huyệt đạo', group: '1', page: '468' },
+            { stt: '129', name: 'Điều trị bằng laser công suất thấp nội mạch', group: '1', page: '471' },
+            { stt: '130', name: 'Thủy trị liệu có thuốc', group: '1', page: '474' },
+            { stt: '131', name: 'Thủy trị liệu cho người bệnh sau bỏng', group: '1', page: '477' },
+            { stt: '132', name: 'Điều trị bằng bồn tắm tương phản nóng - lạnh', group: '1', page: '481' },
+            { stt: '133', name: 'Điều trị bằng bồn tắm điện một chiều', group: '1', page: '484' },
+            { stt: '134', name: 'Điều trị bằng bồn xoa bóp thủy lực', group: '1', page: '487' },
+            { stt: '202', name: 'Kỹ thuật kích thích điện chức năng (FES)', group: '1', page: '738' },
+            // Nhóm 2: Vận động trị liệu, Tư thế & Dụng cụ tập
+            { stt: '29', name: 'Tập nằm đúng tư thế cho người bệnh liệt nửa người', group: '2', page: '105' },
+            { stt: '30', name: 'Kỹ thuật đặt tư thế đúng cho người bệnh liệt tủy', group: '2', page: '108' },
+            { stt: '31', name: 'Kỹ thuật tập tay và bàn tay cho người bệnh liệt nửa người', group: '2', page: '111' },
+            { stt: '32', name: 'Kỹ thuật tập đứng và đi cho người bệnh liệt nửa người', group: '2', page: '114' },
+            { stt: '33', name: 'Tập lăn trở khi nằm', group: '2', page: '117' },
+            { stt: '34', name: 'Tập thay đổi tư thế từ nằm sang ngồi', group: '2', page: '120' },
+            { stt: '35', name: 'Tập ngồi thăng bằng tĩnh và động', group: '2', page: '123' },
+            { stt: '36', name: 'Tập thay đổi tư thế từ ngồi sang đứng', group: '2', page: '127' },
+            { stt: '37', name: 'Tập đứng thăng bằng tĩnh và động', group: '2', page: '130' },
+            { stt: '38', name: 'Tập dáng đi', group: '2', page: '134' },
+            { stt: '39', name: 'Tập đi với thanh song song', group: '2', page: '139' },
+            { stt: '40', name: 'Tập đi với khung tập đi', group: '2', page: '143' },
+            { stt: '41', name: 'Tập đi với nạng (nạng nách, nạng khuỷu)', group: '2', page: '145' },
+            { stt: '42', name: 'Tập đi với gậy', group: '2', page: '148' },
+            { stt: '43', name: 'Tập đi với bàn xương cá', group: '2', page: '150' },
+            { stt: '44', name: 'Tập đi trên máy thảm lăn (Treadmill)', group: '2', page: '153' },
+            { stt: '45', name: 'Tập lên xuống cầu thang', group: '2', page: '156' },
+            { stt: '46', name: 'Tập đi trên các địa hình khác nhau (dốc sỏi, gồ ghề...)', group: '2', page: '160' },
+            { stt: '47', name: 'Tập đi với chân giả trên gối', group: '2', page: '163' },
+            { stt: '48', name: 'Tập đi với chân giả dưới gối', group: '2', page: '168' },
+            { stt: '49', name: 'Tập vận động thụ động', group: '2', page: '173' },
+            { stt: '50', name: 'Tập vận động có trợ giúp', group: '2', page: '176' },
+            { stt: '51', name: 'Tập vận động chủ động', group: '2', page: '179' },
+            { stt: '52', name: 'Tập vận động tự do tứ chi', group: '2', page: '182' },
+            { stt: '53', name: 'Tập vận động có kháng trở', group: '2', page: '186' },
+            { stt: '54', name: 'Tập kéo dãn (tập kéo giãn)', group: '2', page: '189' },
+            { stt: '55', name: 'Tập vận động trên bóng', group: '2', page: '194' },
+            { stt: '56', name: 'Tập tạo thuận thần kinh cơ cảm thụ bản thể (PNF) chi trên', group: '2', page: '197' },
+            { stt: '57', name: 'Tập tạo thuận thần kinh cơ cảm thụ bản thể (PNF) chi dưới', group: '2', page: '203' },
+            { stt: '58', name: 'Tập tạo thuận thần kinh cơ cảm thụ bản thể chức năng', group: '2', page: '208' },
+            { stt: '59', name: 'Tập với thang tường', group: '2', page: '212' },
+            { stt: '60', name: 'Tập với giàn treo các chi', group: '2', page: '215' },
+            { stt: '61', name: 'Tập với ròng rọc', group: '2', page: '219' },
+            { stt: '62', name: 'Tập với dụng cụ quay khớp vai', group: '2', page: '223' },
+            { stt: '63', name: 'Tập với dụng cụ chèo thuyền', group: '2', page: '225' },
+            { stt: '64', name: 'Tập thăng bằng với bàn bập bênh', group: '2', page: '228' },
+            { stt: '65', name: 'Tập với máy tập thăng bằng', group: '2', page: '231' },
+            { stt: '66', name: 'Tập với ghế tập mạnh cơ tứ đầu đùi', group: '2', page: '234' },
+            { stt: '67', name: 'Tập với xe đạp tập', group: '2', page: '237' },
+            { stt: '68', name: 'Tập với bàn nghiêng', group: '2', page: '240' },
+            { stt: '74', name: 'Kỹ thuật kéo nắn trị liệu (kéo nắn, kéo giãn, cột sống, các khớp)', group: '2', page: '261' },
+            { stt: '75', name: 'Kỹ thuật di động khớp', group: '2', page: '264' },
+            { stt: '76', name: 'Kỹ thuật tập chuỗi đóng và chuỗi mở', group: '2', page: '268' },
+            { stt: '77', name: 'Kỹ thuật ức chế co cứng chân', group: '2', page: '272' },
+            { stt: '78', name: 'Kỹ thuật ức chế co cứng thân mình', group: '2', page: '275' },
+            { stt: '79', name: 'Kỹ thuật xoa bóp vùng', group: '2', page: '278' },
+            { stt: '80', name: 'Xoa bóp áp lực hơi (máy ép khí ngắt quãng)', group: '2', page: '281' },
+            { stt: '81', name: 'Kỹ thuật xoa bóp toàn thân', group: '2', page: '283' },
+            { stt: '82', name: 'Kỹ thuật ức chế và phá vỡ các phản xạ bệnh lý', group: '2', page: '286' },
+            { stt: '83', name: 'Kỹ thuật kiểm soát đầu, cổ và thân mình', group: '2', page: '290' },
+            { stt: '84', name: 'Tập điều hợp vận động', group: '2', page: '294' },
+            { stt: '85', name: 'Tập mạnh cơ đáy chậu (cơ sàn chậu, pelvis floor)', group: '2', page: '298' },
+            { stt: '86', name: 'Kỹ thuật tập sử dụng và điều khiển xe lăn', group: '2', page: '302' },
+            { stt: '87', name: 'Kỹ thuật hướng dẫn người liệt hai chân ra vào xe lăn', group: '2', page: '305' },
+            { stt: '88', name: 'Kỹ thuật hướng dẫn người liệt nửa người ra vào xe lăn', group: '2', page: '311' },
+            { stt: '135', name: 'Tập vận động cột sống', group: '2', page: '490' },
+            { stt: '136', name: 'Kỹ thuật xoa bóp bằng máy', group: '2', page: '497' },
+            { stt: '137', name: 'Kỹ thuật xoa bóp dẫn lưu', group: '2', page: '500' },
+            { stt: '138', name: 'Kỹ thuật kiểm soát tư thế (ngồi, bò, đứng, đi)', group: '2', page: '504' },
+            { stt: '139', name: 'Kỹ thuật tạo thuận vận động cho trẻ (lẫy, ngồi, bò, đứng, đi)', group: '2', page: '509' },
+            { stt: '140', name: 'Tập dưỡng sinh', group: '2', page: '516' },
+            { stt: '141', name: 'Kỹ thuật tập vận động trên hệ thống người máy (Robot)', group: '2', page: '519' },
+            { stt: '142', name: 'Kỹ thuật tập vận động trên máy chức năng', group: '2', page: '522' },
+            { stt: '148', name: 'Kỹ thuật kéo giãn cho trẻ em bị vẹo cổ do xơ cơ ức đòn chũm', group: '2', page: '525', note: 'Không tập khi trẻ đang khóc hoặc ngay trước khi ăn.' },
+            { stt: '149', name: 'Kỹ thuật tập vận động cho trẻ xơ hóa cơ', group: '2', page: '529' },
+            { stt: '150', name: 'Kỹ thuật tập vận động cho trẻ bị biến dạng cột sống (cong, vẹo, gù, ưỡn)', group: '2', page: '532' },
+            { stt: '152', name: 'Kỹ thuật kiểm soát tư thế và vận động cho người bệnh Parkinson', group: '2', page: '540' },
+            { stt: '153', name: 'Kỹ thuật kiểm soát tư thế hội chứng sợ sau ngã', group: '2', page: '544' },
+            { stt: '154', name: 'Kỹ thuật ngồi/đứng dậy từ sàn nhà', group: '2', page: '547' },
+            { stt: '155', name: 'Kỹ thuật tập sức bền có gắn máy theo dõi tim mạch', group: '2', page: '549' },
+            { stt: '156', name: 'Kỹ thuật tập sức bền không có gắn máy theo dõi tim mạch', group: '2', page: '553' },
+            { stt: '157', name: 'Kỹ thuật thư giãn', group: '2', page: '557' },
+            { stt: '158', name: 'Kỹ thuật tập mạnh cơ bằng phản hồi sinh học (Biofeedback)', group: '2', page: '561' },
+            { stt: '159', name: 'Kỹ thuật tập mạnh cơ với máy Isokinetic', group: '2', page: '564' },
+            { stt: '160', name: 'Tập đi trên máy chạy thảm lăn (Treadmill) có nâng đỡ một phần trọng lượng', group: '2', page: '567' },
+            { stt: '161', name: 'Kỹ thuật tập bắt buộc tay người bệnh bên liệt (CIMT)', group: '2', page: '571' },
+            { stt: '162', name: 'Kỹ thuật gương trị liệu', group: '2', page: '574' },
+            { stt: '201', name: 'Kỹ thuật ức chế co cứng tay', group: '2', page: '735' },
+            // Nhóm 3: Hô hấp trị liệu
+            { stt: '69', name: 'Tập các kiểu thở', group: '3', page: '244' },
+            { stt: '70', name: 'Tập thở bằng dụng cụ (bóng, Spirometer...)', group: '3', page: '248' },
+            { stt: '71', name: 'Tập ho có trợ giúp', group: '3', page: '252' },
+            { stt: '72', name: 'Kỹ thuật vỗ rung lồng ngực', group: '3', page: '255' },
+            { stt: '73', name: 'Kỹ thuật dẫn lưu tư thế', group: '3', page: '258' },
+            { stt: '151', name: 'Kỹ thuật hỗ trợ tăng tốc thì thở ra ở trẻ nhỏ', group: '3', page: '536' },
+            { stt: '185', name: 'Kỹ thuật thông mũi họng ngược dòng ở trẻ em', group: '3', page: '680' },
+            // Nhóm 4: Hoạt động trị liệu (ADL) & Ngôn ngữ trị liệu
+            { stt: '89', name: 'Tập các vận động thô của bàn tay', group: '4', page: '314' },
+            { stt: '90', name: 'Tập các vận động khéo léo của bàn tay', group: '4', page: '317' },
+            { stt: '91', name: 'Tập phối hợp hai tay', group: '4', page: '320' },
+            { stt: '92', name: 'Tập phối hợp tay mắt', group: '4', page: '323' },
+            { stt: '93', name: 'Tập phối hợp tay miệng', group: '4', page: '326' },
+            { stt: '94', name: 'Tập các chức năng sinh hoạt hàng ngày (ADL)', group: '4', page: '329' },
+            { stt: '95', name: 'Tập điều hòa cảm giác', group: '4', page: '332' },
+            { stt: '96', name: 'Tập tri giác và nhận thức', group: '4', page: '336' },
+            { stt: '97', name: 'Tập các chức năng sinh hoạt hàng ngày (ADL) với dụng cụ trợ giúp thích nghi', group: '4', page: '341' },
+            { stt: '98', name: 'Tập nuốt', group: '4', page: '344' },
+            { stt: '99', name: 'Tập nói', group: '4', page: '349' },
+            { stt: '100', name: 'Tập nhai', group: '4', page: '354' },
+            { stt: '101', name: 'Tập phát âm', group: '4', page: '357' },
+            { stt: '102', name: 'Tập giao tiếp (ngôn ngữ, ký hiệu, hình ảnh...)', group: '4', page: '359' },
+            { stt: '103', name: 'Tập cho người thất ngôn', group: '4', page: '362' },
+            { stt: '104', name: 'Tập luyện giọng', group: '4', page: '365' },
+            { stt: '105', name: 'Tập sửa lỗi phát âm', group: '4', page: '368' },
+            { stt: '163', name: 'Kỹ thuật phân tích hành vi ứng dụng (ABA)', group: '4', page: '577' },
+            { stt: '164', name: 'Kỹ thuật kích thích giao tiếp sớm cho trẻ nhỏ', group: '4', page: '580' },
+            { stt: '165', name: 'Kỹ thuật dạy trẻ hiểu và diễn tả bằng ngôn ngữ', group: '4', page: '584' },
+            { stt: '166', name: 'Kỹ thuật vận động môi miệng chuẩn bị cho trẻ tập nói', group: '4', page: '587' },
+            { stt: '167', name: 'Kỹ thuật kiểm soát cơ hàm mặt và hoạt động nhai, nuốt', group: '4', page: '590' },
+            { stt: '203', name: 'Phục hồi chức năng ngôn ngữ mắc phải', group: '4', page: '741' },
+            // Nhóm 5: Lượng giá chức năng & Chẩn đoán
+            { stt: '106', name: 'Lượng giá chức năng tim mạch', group: '5', page: '370', isAssessment: true },
+            { stt: '107', name: 'Lượng giá chức năng hô hấp', group: '5', page: '375', isAssessment: true },
+            { stt: '108', name: 'Lượng giá chức năng tâm lý', group: '5', page: '378', isAssessment: true },
+            { stt: '109', name: 'Lượng giá chức năng tri giác và nhận thức', group: '5', page: '381', isAssessment: true },
+            { stt: '110', name: 'Lượng giá chức năng ngôn ngữ', group: '5', page: '385', isAssessment: true },
+            { stt: '111', name: 'Lượng giá chức năng dáng đi', group: '5', page: '390', isAssessment: true },
+            { stt: '112', name: 'Lượng giá chức năng thăng bằng', group: '5', page: '392', isAssessment: true },
+            { stt: '113', name: 'Lượng giá chức năng sinh hoạt hàng ngày (ADL)', group: '5', page: '398', isAssessment: true },
+            { stt: '114', name: 'Lượng giá lao động hướng nghiệp', group: '5', page: '401', isAssessment: true },
+            { stt: '115', name: 'Thử cơ bằng tay (MMT)', group: '5', page: '404', isAssessment: true },
+            { stt: '116', name: 'Đo tầm vận động khớp (ROM)', group: '5', page: '407', isAssessment: true },
+            { stt: '117', name: 'Đo áp lực bàng quang bằng máy niệu động học', group: '5', page: '409', isAssessment: true },
+            { stt: '118', name: 'Đo áp lực bàng quang bằng cột thước nước', group: '5', page: '414', isAssessment: true },
+            { stt: '119', name: 'Lượng giá sự phát triển của trẻ theo nhóm tuổi', group: '5', page: '418', isAssessment: true },
+            { stt: '120', name: 'Lượng giá sự phát triển của trẻ bằng Test Denver', group: '5', page: '421', isAssessment: true },
+            { stt: '121', name: 'Đo áp lực bàng quang ở người bệnh nhi', group: '5', page: '424', isAssessment: true },
+            { stt: '168', name: 'Chẩn đoán điện thần kinh cơ', group: '5', page: '594', isAssessment: true },
+            { stt: '169', name: 'Lượng giá sự phát triển của trẻ theo nhóm tuổi bằng kỹ thuật ASQ', group: '5', page: '599', isAssessment: true },
+            { stt: '170', name: 'Lượng giá kỹ năng ngôn ngữ - giao tiếp ở trẻ em', group: '5', page: '605', isAssessment: true },
+            { stt: '171', name: 'Lượng giá kỹ năng vận động tinh và kỹ năng sinh hoạt hàng ngày ở trẻ em', group: '5', page: '609', isAssessment: true },
+            { stt: '172', name: 'Lượng giá trẻ tự kỷ theo tiêu chuẩn DSM-IV', group: '5', page: '613', isAssessment: true },
+            { stt: '173', name: 'Lượng giá trẻ tự kỷ bằng thang điểm CARS', group: '5', page: '616', isAssessment: true },
+            { stt: '174', name: 'Kỹ thuật sàng lọc trẻ tự kỷ bằng bảng kiểm M-CHAT', group: '5', page: '626', isAssessment: true },
+            { stt: '175', name: 'Lượng giá kỹ năng vận động thô theo thang điểm GMFM', group: '5', page: '630', isAssessment: true },
+            { stt: '176', name: 'Lượng giá kỹ năng vận động trẻ bại não theo thang điểm GMFCS', group: '5', page: '633', isAssessment: true },
+            { stt: '177', name: 'Lượng giá mức độ co cứng bằng thang điểm Ashworth cải biến (MAS)', group: '5', page: '642', isAssessment: true },
+            { stt: '178', name: 'Lượng giá tâm trí tối thiểu MMSE', group: '5', page: '645', isAssessment: true },
+            { stt: '179', name: 'Kỹ thuật đo mức độ tiêu thụ oxy tối đa (VO2 max)', group: '5', page: '653', isAssessment: true },
+            { stt: '180', name: 'Đo mức độ tiêu thụ oxy bán tối đa', group: '5', page: '662', isAssessment: true },
+            { stt: '181', name: 'Nghiệm pháp vận động toàn bộ Rickili cho người cao tuổi', group: '5', page: '666', isAssessment: true },
+            { stt: '182', name: 'Nghiệm pháp Tinetti cho người cao tuổi', group: '5', page: '671', isAssessment: true },
+            { stt: '183', name: 'Nghiệm pháp đo thời gian đứng dậy và đi (TUG)', group: '5', page: '676', isAssessment: true },
+            { stt: '184', name: 'Nghiệm pháp dừng bước khi vừa đi vừa nói cho người cao tuổi', group: '5', page: '678', isAssessment: true },
+            { stt: '204', name: 'Đo dòng niệu đồ - Uroflowmetry', group: '5', page: '747', isAssessment: true },
+            // Nhóm 6: Can thiệp chuyên sâu, Tủy sống, Da liễu/Sẹo/Loét & Bó bột/Nẹp
+            { stt: '122', name: 'Phong bế thần kinh bằng phenol để điều trị co cứng cơ', group: '6', page: '428' },
+            { stt: '123', name: 'Kỹ thuật thông tiểu ngắt quãng trong PHCN tủy sống', group: '6', page: '432' },
+            { stt: '124', name: 'Kỹ thuật tập đường ruột cho người bệnh tổn thương tủy sống', group: '6', page: '436' },
+            { stt: '125', name: 'Kỹ thuật can thiệp rối loạn đại tiện bằng phản hồi sinh học (Biofeedback)', group: '6', page: '439' },
+            { stt: '126', name: 'Kỹ thuật điều trị bàn chân khoèo bẩm sinh theo phương pháp Ponsetti', group: '6', page: '443', note: 'CCĐ: Thoát vị tủy lớn, bệnh tạo xương bất toàn (giòn xương).' },
+            { stt: '123*', name: 'Kỹ thuật băng nẹp bảo vệ bàn tay chức năng (trong liệt tứ chi)', group: '6', page: '447' },
+            { stt: '128', name: 'Kỹ thuật bó bột Hip Spica Cast điều trị trật khớp háng bẩm sinh', group: '6', page: '450', note: 'CCĐ: Trẻ > 36 tháng tuổi hoặc đa dị tật nặng.' },
+            { stt: '124*', name: 'Kỹ thuật băng chun mỏm cụt chi trên', group: '6', page: '453' },
+            { stt: '125*', name: 'Kỹ thuật băng chun mỏm cụt chi dưới', group: '6', page: '456' },
+            { stt: '186', name: 'Kỹ thuật can thiệp rối loạn tiểu tiện bằng phản hồi sinh học (Biofeedback)', group: '6', page: '684' },
+            { stt: '187', name: 'Kỹ thuật xử trí loét do đè ép độ I, II', group: '6', page: '688' },
+            { stt: '188', name: 'Kỹ thuật xử trí loét do đè ép độ III', group: '6', page: '692' },
+            { stt: '189', name: 'Kỹ thuật xử trí loét do đè ép độ IV', group: '6', page: '696' },
+            { stt: '190', name: 'Kỹ thuật điều trị sẹo bỏng bằng gel silicol', group: '6', page: '700' },
+            { stt: '191', name: 'Kỹ thuật điều trị sẹo bỏng bằng băng thun áp lực kết hợp gel silicol', group: '6', page: '703' },
+            { stt: '192', name: 'Kỹ thuật điều trị sẹo bỏng bằng mặt nạ áp lực kết hợp thuốc làm mềm sẹo', group: '6', page: '706' },
+            { stt: '193', name: 'Kỹ thuật điều trị sẹo bỏng bằng quần áo áp lực kết hợp thuốc làm mềm sẹo', group: '6', page: '709' },
+            { stt: '194', name: 'Kỹ thuật điều trị sẹo lồi bằng băng áp lực kết hợp thuốc làm mềm sẹo và gel silicol', group: '6', page: '712' },
+            { stt: '195', name: 'Kỹ thuật bó bột mũ phi công không nắn làm khuôn nẹp hộp sọ', group: '6', page: '715' },
+            { stt: '196', name: 'Kỹ thuật bó bột chữ U làm khuôn nẹp khớp háng', group: '6', page: '718' },
+            { stt: '197', name: 'Kỹ thuật bó bột bàn chân khoèo', group: '6', page: '721' },
+            { stt: '198', name: 'Kỹ thuật bó bột trật khớp háng bẩm sinh', group: '6', page: '725' },
+            { stt: '199', name: 'Kỹ thuật bó bột cẳng - bàn chân làm khuôn nẹp dưới gối', group: '6', page: '728' },
+            { stt: '200', name: 'Kỹ thuật bó bột xương đùi - chậu/cột sống làm khuôn nẹp trên gối', group: '6', page: '731' }
+        ];
+
+        // ==================== DỮ LIỆU THƯ VIỆN BẢNG LƯỢNG GIÁ PHÂN NHÓM BỆNH LÝ ====================
+        const ASSESSMENT_LIBRARY = [
+            // Thần kinh & Đột quỵ
+            { name: 'Thang điểm Ashworth cải biến (MAS)', cat: 'Thần kinh & Đột quỵ', ref: 'QTKT 177 • tr.642', target: 'Đột quỵ, Bại não, Tổn thương tủy', purpose: 'Lượng giá mức độ co cứng cơ khi kéo giãn thụ động.', scoring: '0 (không tăng) → 1, 1+, 2, 3, 4 (cứng đờ ở tư thế gấp/duỗi).' },
+            { name: 'Thang điểm tâm trí tối thiểu (MMSE)', cat: 'Thần kinh & Đột quỵ', ref: 'QTKT 178 • tr.645', target: 'Người cao tuổi, Sa sút trí tuệ, Đột quỵ', purpose: 'Sàng lọc nhanh chức năng nhận thức (định hướng, trí nhớ, ngôn ngữ).', scoring: 'Tối đa 30 điểm; < 24 điểm gợi ý suy giảm nhận thức.' },
+            { name: 'Lượng giá chức năng dáng đi', cat: 'Thần kinh & Đột quỵ', ref: 'QTKT 111 • tr.390', target: 'Đột quỵ, Parkinson, Chấn thương', purpose: 'Phân tích chu kỳ dáng đi, sải bước, độ đối xứng và hỗ trợ.', scoring: 'Đánh giá định tính/định lượng các pha dáng đi.' },
+            { name: 'Lượng giá chức năng thăng bằng', cat: 'Thần kinh & Đột quỵ', ref: 'QTKT 112 • tr.392', target: 'Đột quỵ, Rối loạn tiền đình, Người cao tuổi', purpose: 'Đánh giá thăng bằng tĩnh và động khi ngồi/đứng.', scoring: 'Chấm điểm theo các tư thế thử thách thăng bằng.' },
+            { name: 'Lượng giá chức năng sinh hoạt hàng ngày (ADL)', cat: 'Thần kinh & Đột quỵ', ref: 'QTKT 113 • tr.398', target: 'Đột quỵ, Tổn thương tủy, Lão khoa', purpose: 'Đo lường mức độ độc lập trong ăn uống, tắm rửa, mặc quần áo, di chuyển.', scoring: 'Theo thang Barthel (0–100) hoặc FIM (18–126).' },
+            { name: 'Lượng giá chức năng ngôn ngữ', cat: 'Thần kinh & Đột quỵ', ref: 'QTKT 110 • tr.385', target: 'Thất ngôn sau đột quỵ, Chấn thương sọ não', purpose: 'Đánh giá hiểu ngôn ngữ, diễn đạt, lặp lại và gọi tên.', scoring: 'Phân loại mức độ và thể thất ngôn.' },
+            { name: 'Lượng giá chức năng tri giác và nhận thức', cat: 'Thần kinh & Đột quỵ', ref: 'QTKT 109 • tr.381', target: 'Tổn thương não, Đột quỵ', purpose: 'Phát hiện hội chứng quên nửa người, mất nhận thức, mất thực dụng.', scoring: 'Ghi nhận các bài test thị giác - không gian & thực thi.' },
+            { name: 'Lượng giá chức năng tâm lý', cat: 'Thần kinh & Đột quỵ', ref: 'QTKT 108 • tr.378', target: 'Bệnh nhân mạn tính, Đột quỵ', purpose: 'Sàng lọc lo âu, trầm cảm và động lực hợp tác PHCN.', scoring: 'Dựa trên bảng hỏi tâm lý chuẩn hóa.' },
+            { name: 'Nghiệm pháp Tinetti', cat: 'Thần kinh & Đột quỵ', ref: 'QTKT 182 • tr.671', target: 'Người cao tuổi, Bệnh nhân thần kinh', purpose: 'Dự báo nguy cơ té ngã dựa trên thăng bằng và dáng đi.', scoring: 'Tối đa 28 điểm; < 19 điểm nguy cơ té ngã cao.' },
+            { name: 'Đo thời gian đứng dậy và đi (TUG)', cat: 'Thần kinh & Đột quỵ', ref: 'QTKT 183 • tr.676', target: 'Người cao tuổi, Đột quỵ, Parkinson', purpose: 'Đánh giá nhanh khả năng di chuyển và nguy cơ té ngã.', scoring: 'Đo thời gian (giây) đứng dậy, đi 3m, quay lại ngồi; >13.5s nguy cơ ngã.' },
+            { name: 'Nghiệm pháp dừng bước khi vừa đi vừa nói', cat: 'Thần kinh & Đột quỵ', ref: 'QTKT 184 • tr.678', target: 'Người cao tuổi', purpose: 'Đánh giá khả năng chú ý kép (dual-task) và nguy cơ ngã.', scoring: 'Dừng lại để trả lời câu hỏi = dương tính (nguy cơ ngã cao).' },
+            // Nhi khoa, Bại não & Tự kỷ
+            { name: 'Bảng câu hỏi phát triển ASQ', cat: 'Nhi khoa, Bại não & Tự kỷ', ref: 'QTKT 169 • tr.599', target: 'Trẻ em theo nhóm tuổi', purpose: 'Sàng lọc chậm phát triển giao tiếp, vận động thô/tinh, giải quyết vấn đề.', scoring: 'Phân vùng: Bình thường / Cần theo dõi / Cần đánh giá sâu.' },
+            { name: 'Test phát triển Denver', cat: 'Nhi khoa, Bại não & Tự kỷ', ref: 'QTKT 120 • tr.421', target: 'Trẻ từ sơ sinh đến 6 tuổi', purpose: 'Đánh giá 4 lĩnh vực: Cá nhân-xã hội, Vận động tinh, Ngôn ngữ, Vận động thô.', scoring: 'Đánh giá đạt/không đạt so với đường tuổi chuẩn.' },
+            { name: 'Lượng giá sự phát triển trẻ theo nhóm tuổi', cat: 'Nhi khoa, Bại não & Tự kỷ', ref: 'QTKT 119 • tr.418', target: 'Trẻ nhỏ', purpose: 'Theo dõi các mốc phát triển vận động và tinh thần.', scoring: 'Đối chiếu mốc phát triển bình thường theo tháng tuổi.' },
+            { name: 'Thang điểm GMFM', cat: 'Nhi khoa, Bại não & Tự kỷ', ref: 'QTKT 175 • tr.630', target: 'Trẻ bại não', purpose: 'Lượng giá thay đổi kỹ năng vận động thô theo thời gian.', scoring: '5 mục (lằm-lẫy, ngồi, bò-quỳ, đứng, đi-chạy-nhảy), chấm 0–3.' },
+            { name: 'Hệ thống phân loại GMFCS', cat: 'Nhi khoa, Bại não & Tự kỷ', ref: 'QTKT 176 • tr.633', target: 'Trẻ bại não', purpose: 'Phân loại mức độ khả năng vận động chức năng thô của trẻ.', scoring: '5 mức độ từ I (đi không hạn chế) đến V (phụ thuộc hoàn toàn).' },
+            { name: 'Bảng kiểm sàng lọc tự kỷ M-CHAT', cat: 'Nhi khoa, Bại não & Tự kỷ', ref: 'QTKT 174 • tr.626', target: 'Trẻ 16–30 tháng tuổi', purpose: 'Sàng lọc sớm nguy cơ rối loạn phổ tự kỷ.', scoring: 'Phân nhóm nguy cơ thấp / trung bình / cao dựa trên số câu trả lời nguy cơ.' },
+            { name: 'Thang điểm đánh giá tự kỷ CARS', cat: 'Nhi khoa, Bại não & Tự kỷ', ref: 'QTKT 173 • tr.616', target: 'Trẻ nghi ngờ/mắc tự kỷ', purpose: 'Xác định và phân loại mức độ nặng của rối loạn tự kỷ.', scoring: '15–30: Không tự kỷ | 31–36: Nhẹ-vừa | 37–60: Nặng.' },
+            { name: 'Tiêu chuẩn chẩn đoán tự kỷ DSM-IV', cat: 'Nhi khoa, Bại não & Tự kỷ', ref: 'QTKT 172 • tr.613', target: 'Trẻ em', purpose: 'Chẩn đoán dựa trên 3 lĩnh vực: Tương tác xã hội, Giao tiếp, Hành vi lặp lại.', scoring: 'Đối chiếu số tiêu chuẩn đạt được.' },
+            { name: 'Lượng giá ngôn ngữ - giao tiếp trẻ em', cat: 'Nhi khoa, Bại não & Tự kỷ', ref: 'QTKT 170 • tr.605', target: 'Trẻ chậm nói, Tự kỷ', purpose: 'Đánh giá vốn từ, hiểu lời nói và tương tác giao tiếp.', scoring: 'Ghi nhận mức độ giao tiếp bằng lời và không lời.' },
+            { name: 'Lượng giá vận động tinh & ADL trẻ em', cat: 'Nhi khoa, Bại não & Tự kỷ', ref: 'QTKT 171 • tr.609', target: 'Trẻ khuyết tật vận động, Tự kỷ', purpose: 'Đánh giá cầm nắm, phối hợp tay mắt và tự phục vụ.', scoring: 'So sánh với mốc tuổi phát triển.' },
+            { name: 'Đo áp lực bàng quang ở người bệnh nhi', cat: 'Nhi khoa, Bại não & Tự kỷ', ref: 'QTKT 121 • tr.424', target: 'Trẻ thoát vị màng não tủy, Bàng quang thần kinh', purpose: 'Đánh giá chức năng chứa đựng và tống xuất nước tiểu.', scoring: 'Theo dõi áp lực bàng quang và độ giãn nở.' },
+            // Cơ xương khớp & Chỉnh hình
+            { name: 'Thử cơ bằng tay (MMT)', cat: 'Cơ xương khớp & Chỉnh hình', ref: 'QTKT 115 • tr.404', target: 'Liệt thần kinh, Chấn thương, CXK', purpose: 'Lượng giá sức mạnh từng cơ hoặc nhóm cơ cụ thể.', scoring: 'Thang 0 đến 5 (0: liệt hoàn toàn; 5: thắng kháng lực tối đa).' },
+            { name: 'Đo tầm vận động khớp (ROM)', cat: 'Cơ xương khớp & Chỉnh hình', ref: 'QTKT 116 • tr.407', target: 'Cứng khớp, Sau mổ, CXK', purpose: 'Đo góc vận động chủ động và thụ động của khớp bằng thước đo góc.', scoring: 'Ghi nhận số độ (°) so với tầm bình thường.' },
+            { name: 'Chẩn đoán điện thần kinh cơ (EMG/NCV)', cat: 'Cơ xương khớp & Chỉnh hình', ref: 'QTKT 168 • tr.594', target: 'Tổn thương TK ngoại biên, Rễ thần kinh', purpose: 'Xác định vị trí, mức độ và tiên lượng tổn thương thần kinh - cơ.', scoring: 'Phân tích tốc độ dẫn truyền và điện thế hoạt động cơ.' },
+            { name: 'Lượng giá lao động hướng nghiệp', cat: 'Cơ xương khớp & Chỉnh hình', ref: 'QTKT 114 • tr.401', target: 'Người khuyết tật độ tuổi lao động', purpose: 'Đánh giá khả năng thể chất và kỹ năng để tư vấn nghề phù hợp.', scoring: 'Báo cáo năng lực chức năng nghề nghiệp.' },
+            // Tim mạch, Hô hấp & Người cao tuổi
+            { name: 'Lượng giá chức năng tim mạch', cat: 'Tim mạch, Hô hấp & Người cao tuổi', ref: 'QTKT 106 • tr.370', target: 'Bệnh nhân tim mạch, Trước tập sức bền', purpose: 'Đánh giá dung nạp gắng sức, mạch, huyết áp, ECG.', scoring: 'Phân độ chức năng theo NYHA và đáp ứng huyết động.' },
+            { name: 'Lượng giá chức năng hô hấp', cat: 'Tim mạch, Hô hấp & Người cao tuổi', ref: 'QTKT 107 • tr.375', target: 'COPD, Hen, Sau phẫu thuật lồng ngực', purpose: 'Đánh giá kiểu thở, dung tích sống, SpO2 và mức độ khó thở.', scoring: 'Thang khó thở mMRC, Borg.' },
+            { name: 'Đo mức độ tiêu thụ oxy tối đa (VO2 max)', cat: 'Tim mạch, Hô hấp & Người cao tuổi', ref: 'QTKT 179 • tr.653', target: 'Tim mạch, Thể thao, Hô hấp', purpose: 'Tiêu chuẩn vàng đánh giá sức bền tim phổi tối đa.', scoring: 'Đơn vị: ml/kg/phút.' },
+            { name: 'Đo mức độ tiêu thụ oxy bán tối đa', cat: 'Tim mạch, Hô hấp & Người cao tuổi', ref: 'QTKT 180 • tr.662', target: 'Bệnh nhân tim mạch nguy cơ cao', purpose: 'Ước tính sức bền tim phổi an toàn mà không gắng sức cực đại.', scoring: 'Tính toán từ tần số tim và công suất bài test.' },
+            { name: 'Nghiệm pháp vận động toàn bộ Rickili', cat: 'Tim mạch, Hô hấp & Người cao tuổi', ref: 'QTKT 181 • tr.666', target: 'Người cao tuổi', purpose: 'Đánh giá toàn diện sức mạnh, sức bền, sự mềm dẻo và thăng bằng.', scoring: 'So sánh với giá trị tham chiếu theo độ tuổi và giới.' },
+            // Tổn thương tủy sống & Tiết niệu
+            { name: 'Đo áp lực bàng quang bằng máy niệu động học', cat: 'Tổn thương tủy sống & Tiết niệu', ref: 'QTKT 117 • tr.409', target: 'Tổn thương tủy sống, Bàng quang thần kinh', purpose: 'Đánh giá chính xác áp lực cơ chóp bàng quang và cơ thắt.', scoring: 'Phân loại tăng hoạt động hay giảm hoạt động cơ chóp.' },
+            { name: 'Đo áp lực bàng quang bằng cột thước nước', cat: 'Tổn thương tủy sống & Tiết niệu', ref: 'QTKT 118 • tr.414', target: 'Tổn thương tủy sống', purpose: 'Phương pháp đơn giản đánh giá sơ bộ áp lực và dung tích bàng quang.', scoring: 'Đơn vị: cmH2O.' },
+            { name: 'Đo dòng niệu đồ (Uroflowmetry)', cat: 'Tổn thương tủy sống & Tiết niệu', ref: 'QTKT 204 • tr.747', target: 'Rối loạn tiểu tiện, Tổn thương tủy', purpose: 'Đánh giá lưu lượng dòng nước tiểu (Qmax, Qavg) và thể tích đi tiểu.', scoring: 'Đồ thị hình chuông bình thường hoặc dẹt/ngắt quãng.' }
+        ];
+        // ==================== CHUYỂN TAB ====================
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            const target = document.getElementById('tab-' + tabId);
+            if (target) target.classList.remove('hidden');
+
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                if (btn.dataset.tab === tabId) {
+                    btn.className = 'nav-btn whitespace-nowrap px-3.5 py-2 rounded-lg text-sm font-medium transition-all bg-white text-tealmed-700 shadow-sm';
+                } else {
+                    btn.className = 'nav-btn whitespace-nowrap px-3.5 py-2 rounded-lg text-sm font-medium transition-all text-white/90 hover:bg-white/15';
+                }
+            });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        document.querySelectorAll('.nav-btn').forEach(btn => {
+            btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+        });
+
+        // ==================== RENDER CATALOG BỆNH LÝ ====================
+        function renderCatalog(filter = 'all') {
+            const grid = document.getElementById('catalog-grid');
+            const filtered = filter === 'all' ? DISEASES : DISEASES.filter(d => d.category === filter);
+            grid.innerHTML = filtered.map(d => `
+                <div onclick="openDetailModal('${d.id}')" class="cursor-pointer bg-white rounded-2xl p-5 border border-slate-200 shadow-sm hover:shadow-md hover:border-tealmed-400 transition flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-2.5">
+                            <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-tealmed-50 text-tealmed-700 border border-tealmed-100">${d.category}</span>
+                            <span class="text-[11px] font-medium text-slate-400">${d.source.split(',')[0]}</span>
+                        </div>
+                        <h3 class="text-base font-bold text-slate-900 mb-1.5 leading-snug">${d.title}</h3>
+                        <p class="text-xs text-slate-600 line-clamp-3 leading-relaxed">${d.summary}</p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
+                        <span class="font-medium text-bluemed-600 truncate pr-2">${d.qtktLink}</span>
+                        <span class="text-tealmed-600 font-semibold shrink-0">Xem chi tiết →</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        document.getElementById('catalog-filter-select').addEventListener('change', (e) => renderCatalog(e.target.value));
+
+        // ==================== MODAL CHI TIẾT BỆNH LÝ ====================
+        function openDetailModal(id) {
+            const d = DISEASES.find(item => item.id === id);
+            if (!d) return;
+            document.getElementById('modal-category').textContent = d.category;
+            document.getElementById('modal-title').textContent = d.title;
+            document.getElementById('modal-source').textContent = `Nguồn: ${d.source} | Liên kết: ${d.qtktLink}`;
+
+            let html = `
+                <div class="p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-800">
+                    <div class="font-bold flex items-center gap-1.5 mb-1">
+                        <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z"/></svg>
+                        Lưu ý an toàn & Chống chỉ định
+                    </div>
+                    <p class="text-sm">${d.safetyAlert}</p>
+                </div>
+            `;
+            d.sections.forEach(sec => {
+                html += `
+                    <div>
+                        <h4 class="font-bold text-slate-900 mb-2 flex items-center gap-2">
+                            <span class="w-1.5 h-4 rounded-full bg-tealmed-500"></span>${sec.title}
+                        </h4>
+                        <ul class="list-disc pl-5 space-y-1.5 text-slate-700">
+                            ${sec.items.map(i => `<li>${i}</li>`).join('')}
+                        </ul>
+                    </div>
+                `;
+            });
+            document.getElementById('modal-body').innerHTML = html;
+            const modal = document.getElementById('detail-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeDetailModal() {
+            const modal = document.getElementById('detail-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+        document.getElementById('close-modal').addEventListener('click', closeDetailModal);
+        document.getElementById('detail-modal').addEventListener('click', (e) => {
+            if (e.target.id === 'detail-modal') closeDetailModal();
+        });
+
+        // ==================== CÂY QUYẾT ĐỊNH TƯƠNG TÁC ====================
+        let currentTreeKey = 'spine';
+        function renderTree(treeKey, stepKey = 'start') {
+            currentTreeKey = treeKey;
+            const tree = TREES[treeKey];
+            const step = tree.steps[stepKey];
+            const container = document.getElementById('tree-container');
+
+            let html = `
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 mb-5 border-b border-slate-100">
+                    <div>
+                        <h3 class="text-lg font-bold text-slate-900">${tree.title}</h3>
+                        <p class="text-xs font-medium text-tealmed-700 mt-0.5">Trích nguồn: ${tree.source}</p>
+                    </div>
+                    ${stepKey !== 'start' ? `<button onclick="renderTree('${treeKey}', 'start')" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition self-start">↺ Làm lại từ đầu</button>` : ''}
+                </div>
+            `;
+
+            if (step.result) {
+                const styles = {
+                    danger: 'bg-rose-50 border-rose-200 text-rose-900',
+                    success: 'bg-tealmed-50 border-tealmed-200 text-tealmed-900',
+                    info: 'bg-bluemed-50 border-bluemed-200 text-bluemed-900'
+                };
+                html += `
+                    <div class="p-5 rounded-xl border ${styles[step.type]} fade-in">
+                        <h4 class="text-base font-bold mb-2">${step.title}</h4>
+                        <p class="text-sm whitespace-pre-line leading-relaxed mb-3">${step.desc}</p>
+                        <span class="inline-block px-2.5 py-1 rounded bg-white/80 text-xs font-semibold border border-current/20">Nguồn: ${step.source}</span>
+                    </div>
+                `;
+            } else {
+                const btnStyles = {
+                    rose: 'bg-rose-50 hover:bg-rose-100 border-rose-200 text-rose-800',
+                    teal: 'bg-tealmed-50 hover:bg-tealmed-100 border-tealmed-200 text-tealmed-800',
+                    amber: 'bg-amber-50 hover:bg-amber-100 border-amber-200 text-amber-800',
+                    blue: 'bg-bluemed-50 hover:bg-bluemed-100 border-bluemed-200 text-bluemed-800'
+                };
+                html += `
+                    <div class="space-y-4 fade-in">
+                        <p class="text-base font-semibold text-slate-800">${step.question}</p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            ${step.options.map(opt => `
+                                <button onclick="renderTree('${treeKey}', '${opt.next}')" class="p-4 rounded-xl border-2 text-left font-semibold text-sm transition ${btnStyles[opt.style]} hover:shadow-sm">
+                                    ${opt.label} →
+                                </button>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            }
+            container.innerHTML = html;
+        }
+
+        document.querySelectorAll('.tree-tab-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.tree-tab-btn').forEach(b => {
+                    b.className = 'tree-tab-btn px-4 py-2.5 rounded-xl text-sm font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-tealmed-50 transition';
+                });
+                btn.className = 'tree-tab-btn px-4 py-2.5 rounded-xl text-sm font-semibold bg-tealmed-600 text-white shadow-sm transition';
+                renderTree(btn.dataset.tree, 'start');
+            });
+        });
+
+        // ==================== RENDER BẢNG AN TOÀN ====================
+        function renderSafety(filter = 'all') {
+            const tbody = document.getElementById('safety-tbody');
+            const list = filter === 'all' ? SAFETY_DATA : SAFETY_DATA.filter(s => s.group === filter);
+            tbody.innerHTML = list.map(s => `
+                <tr class="hover:bg-slate-50/80 transition">
+                    <td class="p-4 font-semibold text-slate-900">${s.name}</td>
+                    <td class="p-4"><span class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-slate-100 text-slate-700">${s.group}</span></td>
+                    <td class="p-4 text-slate-600">${s.ind}</td>
+                    <td class="p-4">
+                        <span class="inline-block px-2.5 py-1 rounded-lg text-xs font-semibold bg-rose-50 text-rose-700 border border-rose-200">${s.contra}</span>
+                    </td>
+                    <td class="p-4 text-xs text-slate-500 whitespace-nowrap">${s.src}</td>
+                </tr>
+            `).join('');
+        }
+        document.getElementById('safety-filter').addEventListener('change', (e) => renderSafety(e.target.value));
+
+        // ==================== RENDER BẢNG QTKT ====================
+        function renderQTKT(query = '') {
+            const tbody = document.getElementById('qtkt-tbody');
+            const q = query.toLowerCase().trim();
+            const list = QTKT_DATA.filter(item =>
+                item.code.toLowerCase().includes(q) ||
+                item.stt.toLowerCase().includes(q) ||
+                item.name.toLowerCase().includes(q) ||
+                item.note.toLowerCase().includes(q)
+            );
+            tbody.innerHTML = list.map(item => `
+                <tr class="hover:bg-bluemed-50/30 transition">
+                    <td class="p-4 font-mono font-bold text-bluemed-700 whitespace-nowrap">${item.code}</td>
+                    <td class="p-4 font-semibold text-slate-700 whitespace-nowrap">${item.stt}</td>
+                    <td class="p-4 font-semibold text-slate-900">${item.name}</td>
+                    <td class="p-4"><span class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-bluemed-50 text-bluemed-700">${item.group}</span></td>
+                    <td class="p-4 text-slate-600">${item.note}</td>
+                    <td class="p-4 text-xs text-slate-500 whitespace-nowrap">${item.page}</td>
+                </tr>
+            `).join('');
+        }
+        document.getElementById('qtkt-search').addEventListener('input', (e) => renderQTKT(e.target.value));
+
+        // ==================== RENDER MỤC LỤC 204 QTKT ====================
+        let activeTocGroup = 'all';
+        function renderTOC() {
+            const q = document.getElementById('toc-search').value.toLowerCase().trim();
+            const filtered = TOC_DATA.filter(item => {
+                const matchGroup = activeTocGroup === 'all' || item.group === activeTocGroup;
+                const matchQuery = !q ||
+                    item.stt.toLowerCase().includes(q) ||
+                    item.name.toLowerCase().includes(q) ||
+                    item.page.toLowerCase().includes(q);
+                return matchGroup && matchQuery;
+            });
+            document.getElementById('toc-count').textContent = filtered.length;
+            const tbody = document.getElementById('toc-tbody');
+            tbody.innerHTML = filtered.map((item, idx) => `
+                <tr onclick="openTocModal(${TOC_DATA.indexOf(item)})" class="cursor-pointer hover:bg-tealmed-50/50 transition">
+                    <td class="p-3.5 font-mono font-bold text-tealmed-700">${item.stt}</td>
+                    <td class="p-3.5 font-semibold text-slate-900">
+                        ${item.name}
+                        ${item.isAssessment ? '<span class="ml-2 inline-block px-2 py-0.5 rounded text-[10px] font-bold bg-amber-100 text-amber-800">Bảng lượng giá</span>' : ''}
+                    </td>
+                    <td class="p-3.5 hidden md:table-cell text-xs text-slate-500">${TOC_GROUP_NAMES[item.group]}</td>
+                    <td class="p-3.5 text-right font-mono font-semibold text-bluemed-700">tr.${item.page}</td>
+                </tr>
+            `).join('');
+        }
+
+        document.getElementById('toc-search').addEventListener('input', renderTOC);
+        document.querySelectorAll('.toc-chip').forEach(chip => {
+            chip.addEventListener('click', () => {
+                document.querySelectorAll('.toc-chip').forEach(c => {
+                    c.className = 'toc-chip px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-tealmed-50 transition';
+                });
+                chip.className = 'toc-chip px-3 py-1.5 rounded-lg text-xs font-semibold bg-tealmed-600 text-white shadow-sm transition';
+                activeTocGroup = chip.dataset.group;
+                renderTOC();
+            });
+        });
+
+        function openTocModal(index) {
+            const item = TOC_DATA[index];
+            if (!item) return;
+            document.getElementById('toc-modal-group').textContent = TOC_GROUP_NAMES[item.group];
+            document.getElementById('toc-modal-title').textContent = `${item.stt}. ${item.name}`;
+            document.getElementById('toc-modal-meta').textContent = `Tài liệu gốc: QĐ 3553/QĐ-BYT (2025) - Tập 1 | Trang tham chiếu: tr.${item.page}`;
+            document.getElementById('toc-modal-body').innerHTML = `
+                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+                    <p><strong class="text-slate-900">Phân nhóm:</strong> ${TOC_GROUP_NAMES[item.group]}</p>
+                    <p><strong class="text-slate-900">Vị trí trong tài liệu:</strong> Trang ${item.page}</p>
+                    ${item.note ? `<p class="text-rose-700 bg-rose-50 p-3 rounded-lg border border-rose-200 mt-2"><strong>⚠ Lưu ý an toàn / Liên kết lâm sàng:</strong> ${item.note}</p>` : '<p class="text-slate-600">Vui lòng tra cứu chi tiết chỉ định, chống chỉ định và các bước tiến hành tại trang tương ứng của QĐ 3553/QĐ-BYT (2025).</p>'}
+                </div>
+            `;
+            const assessBtn = document.getElementById('toc-modal-assessment-btn');
+            assessBtn.classList.toggle('hidden', !item.isAssessment);
+            const modal = document.getElementById('toc-detail-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+        function closeTocModal() {
+            const modal = document.getElementById('toc-detail-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+        document.getElementById('toc-detail-modal').addEventListener('click', (e) => {
+            if (e.target.id === 'toc-detail-modal') closeTocModal();
+        });
+
+        // ==================== THƯ VIỆN PHỤ LỤC BẢNG LƯỢNG GIÁ ====================
+        function renderAssessments(cat = 'all') {
+            const grid = document.getElementById('assessment-grid');
+            const list = cat === 'all' ? ASSESSMENT_LIBRARY : ASSESSMENT_LIBRARY.filter(a => a.cat === cat);
+            grid.innerHTML = list.map(a => {
+                const origIdx = ASSESSMENT_LIBRARY.indexOf(a);
+                return `
+                <div class="bg-white rounded-xl p-4 border border-slate-200 shadow-sm hover:border-amber-400 transition flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-2">
+                            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-tealmed-50 text-tealmed-700 border border-tealmed-100">${a.cat}</span>
+                            <span class="text-[11px] font-mono font-bold text-bluemed-700 shrink-0">${a.ref}</span>
+                        </div>
+                        <h4 class="font-bold text-slate-900 text-sm mb-1.5">${a.name}</h4>
+                        <p class="text-xs text-slate-600 mb-2"><strong>Mục đích:</strong> ${a.purpose}</p>
+                        <p class="text-xs text-slate-600 mb-2"><strong>Đối tượng:</strong> ${a.target}</p>
+                    </div>
+                    <div class="mt-2 space-y-2.5">
+                        <div class="pt-2 border-t border-slate-100 text-xs text-amber-900 bg-amber-50/70 p-2.5 rounded-lg">
+                            <strong>Cách chấm điểm / Đánh giá:</strong> ${a.scoring}
+                        </div>
+                        <button onclick="openAssessmentTool(${origIdx})" class="w-full py-2 px-3 rounded-lg bg-gradient-to-r from-tealmed-600 to-bluemed-600 hover:from-tealmed-700 hover:to-bluemed-700 text-white text-xs font-bold shadow-sm transition flex items-center justify-center gap-1.5">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+                            Mở Tool lượng giá
+                        </button>
+                    </div>
+                </div>
+            `}).join('');
+        }
+
+        // ==================== CÔNG CỤ LƯỢNG GIÁ TƯƠNG TÁC (TOOL) ====================
+        let activeToolItem = null;
+        let lastToolReport = null;
+
+        function showToast(msg) {
+            const el = document.getElementById('toast-msg');
+            el.textContent = msg;
+            el.classList.remove('hidden');
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(() => el.classList.add('hidden'), 2600);
+        }
+
+        function getToolType(name) {
+            const n = name.toLowerCase();
+            if (n.includes('ashworth') || n.includes('mas')) return 'mas';
+            if (n.includes('mmse')) return 'mmse';
+            if (n.includes('gmfcs')) return 'gmfcs';
+            if (n.includes('tinetti')) return 'tinetti';
+            if (n.includes('tug') || n.includes('đứng dậy và đi')) return 'tug';
+            if (n.includes('m-chat')) return 'mchat';
+            if (n.includes('cars')) return 'cars';
+            if (n.includes('mmt') || n.includes('thử cơ bằng tay')) return 'mmt';
+            if (n.includes('rom') || n.includes('tầm vận động khớp')) return 'rom';
+            return 'generic';
+        }
+
+        function openAssessmentTool(idx) {
+            activeToolItem = ASSESSMENT_LIBRARY[idx];
+            if (!activeToolItem) return;
+
+            document.getElementById('tool-ref').textContent = `${activeToolItem.cat} • ${activeToolItem.ref}`;
+            document.getElementById('tool-title').textContent = activeToolItem.name;
+            document.getElementById('tool-subtitle').textContent = `Mục đích: ${activeToolItem.purpose}`;
+
+            const dateEl = document.getElementById('pt-date');
+            if (!dateEl.value) dateEl.value = new Date().toISOString().split('T')[0];
+
+            renderToolFields(getToolType(activeToolItem.name));
+            calculateToolResult();
+
+            const modal = document.getElementById('assessment-tool-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeAssessmentTool() {
+            const modal = document.getElementById('assessment-tool-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        document.getElementById('assessment-tool-modal').addEventListener('click', (e) => {
+            if (e.target.id === 'assessment-tool-modal') closeAssessmentTool();
+        });
+
+        function renderToolFields(type) {
+            const container = document.getElementById('tool-form-fields');
+            let html = '';
+
+            if (type === 'mas') {
+                html = `
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">Nhóm cơ / Chi lượng giá</label>
+                            <input type="text" id="f-mas-muscle" value="Cơ gấp khuỷu (P) / Cơ tam đầu cẳng chân (P)" class="tool-inp w-full px-3 py-2 rounded-lg border border-slate-300 focus:ring-2 focus:ring-tealmed-500 focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">Mức độ co cứng (MAS - QTKT 177)</label>
+                            <select id="f-mas-score" class="tool-inp w-full px-3 py-2 rounded-lg border border-slate-300 bg-white focus:ring-2 focus:ring-tealmed-500 focus:outline-none">
+                                <option value="0">0 - Không tăng trương lực cơ</option>
+                                <option value="1">1 - Tăng nhẹ (kháng lực nhỏ ở cuối tầm vận động)</option>
+                                <option value="1+">1+ - Tăng nhẹ (kháng lực nhỏ < 1/2 tầm còn lại)</option>
+                                <option value="2">2 - Tăng rõ hơn trong phần lớn tầm vận động</option>
+                                <option value="3">3 - Tăng đáng kể, khó vận động thụ động</option>
+                                <option value="4">4 - Cứng đờ ở tư thế gấp hoặc duỗi</option>
+                            </select>
+                        </div>
+                    </div>`;
+            } else if (type === 'mmse') {
+                html = `
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-sm">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">1. Định hướng (0–10)</label>
+                            <input type="number" id="f-mmse-1" min="0" max="10" value="10" class="tool-inp w-full px-3 py-2 rounded-lg border border-slate-300">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">2. Ghi nhận (0–3)</label>
+                            <input type="number" id="f-mmse-2" min="0" max="3" value="3" class="tool-inp w-full px-3 py-2 rounded-lg border border-slate-300">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">3. Chú ý & Tính toán (0–5)</label>
+                            <input type="number" id="f-mmse-3" min="0" max="5" value="5" class="tool-inp w-full px-3 py-2 rounded-lg border border-slate-300">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">4. Nhớ lại (0–3)</label>
+                            <input type="number" id="f-mmse-4" min="0" max="3" value="3" class="tool-inp w-full px-3 py-2 rounded-lg border border-slate-300">
+                        </div>
+                        <div class="sm:col-span-2">
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">5. Ngôn ngữ & Hình vẽ (0–9)</label>
+                            <input type="number" id="f-mmse-5" min="0" max="9" value="9" class="tool-inp w-full px-3 py-2 rounded-lg border border-slate-300">
+                        </div>
+                    </div>`;
+            } else if (type === 'gmfcs') {
+                html = `
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">Nhóm tuổi trẻ bại não</label>
+                            <select id="f-gmfcs-age" class="tool-inp w-full px-3 py-2 rounded-lg border border-slate-300 bg-white">
+                                <option value="< 2 tuổi">Dưới 2 tuổi</option>
+                                <option value="2–4 tuổi">Từ 2 đến 4 tuổi</option>
+                                <option value="4–6 tuổi">Từ 4 đến 6 tuổi</option>
+                                <option value="6–12 tuổi" selected>Từ 6 đến 12 tuổi</option>
+                                <option value="12–18 tuổi">Từ 12 đến 18 tuổi</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">Mức độ vận động thô (GMFCS - QTKT 176)</label>
+                            <select id="f-gmfcs-level" class="tool-inp w-full px-3 py-2 rounded-lg border border-slate-300 bg-white">
+                                <option value="I">Mức I - Đi lại không hạn chế</option>
+                                <option value="II">Mức II - Đi lại có một số hạn chế</option>
+                                <option value="III">Mức III - Đi lại cần dụng cụ trợ giúp cầm tay</option>
+                                <option value="IV">Mức IV - Tự di chuyển hạn chế, thường dùng xe lăn</option>
+                                <option value="V">Mức V - Hạn chế nặng, phải chở bằng xe lăn tay</option>
+                            </select>
+                        </div>
+                    </div>`;
+            } else if (type === 'tinetti') {
+                html = `
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">Phần Thăng bằng (0–16 điểm)</label>
+                            <input type="number" id="f-tin-bal" min="0" max="16" value="12" class="tool-inp w-full px-3 py-2 rounded-lg border border-slate-300">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">Phần Dáng đi (0–12 điểm)</label>
+                            <input type="number" id="f-tin-gait" min="0" max="12" value="9" class="tool-inp w-full px-3 py-2 rounded-lg border border-slate-300">
+                        </div>
+                    </div>`;
+            } else if (type === 'tug') {
+                html = `
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">Thời gian hoàn thành (giây)</label>
+                            <input type="number" id="f-tug-sec" min="1" step="0.1" value="11.5" class="tool-inp w-full px-3 py-2 rounded-lg border border-slate-300">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">Dụng cụ trợ giúp khi thực hiện</label>
+                            <input type="text" id="f-tug-aid" placeholder="Không dùng / Gậy / Khung tập đi" class="tool-inp w-full px-3 py-2 rounded-lg border border-slate-300">
+                        </div>
+                    </div>`;
+            } else if (type === 'mchat') {
+                html = `
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">Số câu trả lời có nguy cơ (0–20 câu)</label>
+                            <input type="number" id="f-mchat-score" min="0" max="20" value="1" class="tool-inp w-full px-3 py-2 rounded-lg border border-slate-300">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">Ghi chú hành vi quan sát thêm</label>
+                            <input type="text" id="f-mchat-note" placeholder="Giao tiếp mắt, chỉ ngón tay, đáp lại tên..." class="tool-inp w-full px-3 py-2 rounded-lg border border-slate-300">
+                        </div>
+                    </div>`;
+            } else if (type === 'cars') {
+                html = `
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">Tổng điểm CARS (15–60 điểm)</label>
+                            <input type="number" id="f-cars-score" min="15" max="60" step="0.5" value="28" class="tool-inp w-full px-3 py-2 rounded-lg border border-slate-300">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">Lĩnh vực nổi bật cần can thiệp</label>
+                            <input type="text" id="f-cars-note" placeholder="Giao tiếp xã hội, ngôn ngữ, cảm giác..." class="tool-inp w-full px-3 py-2 rounded-lg border border-slate-300">
+                        </div>
+                    </div>`;
+            } else if (type === 'mmt') {
+                html = `
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">Nhóm cơ lượng giá</label>
+                            <input type="text" id="f-mmt-name" value="Cơ tứ đầu đùi" class="tool-inp w-full px-3 py-2 rounded-lg border border-slate-300">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">Bên Trái (bậc 0–5)</label>
+                            <select id="f-mmt-l" class="tool-inp w-full px-3 py-2 rounded-lg border border-slate-300 bg-white">
+                                <option value="5">5 - Bình thường</option><option value="4">4 - Tốt</option><option value="3" selected>3 - Khá</option><option value="2">2 - Yếu</option><option value="1">1 - Dấu vết co cơ</option><option value="0">0 - Liệt hoàn toàn</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">Bên Phải (bậc 0–5)</label>
+                            <select id="f-mmt-r" class="tool-inp w-full px-3 py-2 rounded-lg border border-slate-300 bg-white">
+                                <option value="5" selected>5 - Bình thường</option><option value="4">4 - Tốt</option><option value="3">3 - Khá</option><option value="2">2 - Yếu</option><option value="1">1 - Dấu vết co cơ</option><option value="0">0 - Liệt hoàn toàn</option>
+                            </select>
+                        </div>
+                    </div>`;
+            } else if (type === 'rom') {
+                html = `
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-sm">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">Khớp / Động tác</label>
+                            <input type="text" id="f-rom-name" value="Gấp khớp gối" class="tool-inp w-full px-3 py-2 rounded-lg border border-slate-300">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">Bên Trái (độ °)</label>
+                            <input type="number" id="f-rom-l" min="0" max="180" value="95" class="tool-inp w-full px-3 py-2 rounded-lg border border-slate-300">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">Bên Phải (độ °)</label>
+                            <input type="number" id="f-rom-r" min="0" max="180" value="130" class="tool-inp w-full px-3 py-2 rounded-lg border border-slate-300">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">Giới hạn bình thường (°)</label>
+                            <input type="number" id="f-rom-norm" min="1" max="180" value="135" class="tool-inp w-full px-3 py-2 rounded-lg border border-slate-300">
+                        </div>
+                    </div>`;
+            } else {
+                html = `
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">Điểm / Chỉ số đo được</label>
+                            <input type="number" id="f-gen-score" step="0.1" placeholder="Vd: 75" class="tool-inp w-full px-3 py-2 rounded-lg border border-slate-300">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">Điểm tối đa / Tham chiếu</label>
+                            <input type="number" id="f-gen-max" step="0.1" placeholder="Vd: 100" class="tool-inp w-full px-3 py-2 rounded-lg border border-slate-300">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">Mức độ ảnh hưởng / Độc lập</label>
+                            <select id="f-gen-level" class="tool-inp w-full px-3 py-2 rounded-lg border border-slate-300 bg-white">
+                                <option value="normal">Bình thường / Độc lập hoàn toàn</option>
+                                <option value="mild">Ảnh hưởng nhẹ / Giám sát</option>
+                                <option value="moderate">Ảnh hưởng trung bình / Trợ giúp một phần</option>
+                                <option value="severe">Ảnh hưởng nặng / Phụ thuộc hoàn toàn</option>
+                            </select>
+                        </div>
+                        <div class="sm:col-span-3">
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">Ghi chú chỉ số chi tiết lâm sàng</label>
+                            <textarea id="f-gen-note" rows="2" placeholder="Nhập các chỉ số đặc hiệu theo hướng dẫn của ${activeToolItem.ref}..." class="tool-inp w-full px-3 py-2 rounded-lg border border-slate-300"></textarea>
+                        </div>
+                    </div>`;
+            }
+
+            container.innerHTML = html;
+            container.querySelectorAll('.tool-inp').forEach(el => {
+                el.addEventListener('input', calculateToolResult);
+                el.addEventListener('change', calculateToolResult);
+            });
+        }
+
+        function setResultStyle(color) {
+            const box = document.getElementById('tool-result-box');
+            const badge = document.getElementById('tool-badge');
+            const map = {
+                green: ['bg-emerald-50 border-emerald-300 text-emerald-950', 'text-emerald-700'],
+                yellow: ['bg-amber-50 border-amber-300 text-amber-950', 'text-amber-700'],
+                orange: ['bg-orange-50 border-orange-300 text-orange-950', 'text-orange-700'],
+                red: ['bg-rose-50 border-rose-300 text-rose-950', 'text-rose-700']
+            };
+            box.className = `rounded-xl p-4 sm:p-5 border-2 transition-all ${map[color][0]}`;
+            badge.className = `inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-white shadow-sm self-start sm:self-center ${map[color][1]}`;
+        }
+
+        function calculateToolResult() {
+            if (!activeToolItem) return;
+            const type = getToolType(activeToolItem.name);
+            let scoreText = '', badgeText = '', meaning = '', advice = '', color = 'green', detailLines = [];
+
+            if (type === 'mas') {
+                const muscle = document.getElementById('f-mas-muscle').value || 'Không ghi rõ';
+                const val = document.getElementById('f-mas-score').value;
+                scoreText = `Bậc ${val}`;
+                detailLines.push(`Nhóm cơ/chi: ${muscle}`, `Điểm MAS: ${val}`);
+                if (val === '0') {
+                    color = 'green'; badgeText = 'Không co cứng';
+                    meaning = 'Trương lực cơ bình thường.';
+                    advice = 'Duy trì tập vận động chủ động, kéo giãn nhẹ phòng ngừa co rút. Tái lượng giá định kỳ.';
+                } else if (val === '1' || val === '1+') {
+                    color = 'yellow'; badgeText = 'Co cứng nhẹ';
+                    meaning = 'Tăng nhẹ trương lực cơ ở cuối tầm hoặc dưới 1/2 tầm vận động.';
+                    advice = '• Áp dụng kéo giãn chậm (QTKT 54), đặt tư thế đúng (QTKT 29/30).\n• Cân nhắc thủy trị liệu ấm 36–38°C nếu không có động kinh.';
+                } else if (val === '2') {
+                    color = 'orange'; badgeText = 'Co cứng trung bình';
+                    meaning = 'Tăng trương lực cơ rõ trong phần lớn tầm vận động nhưng vẫn cử động thụ động dễ dàng.';
+                    advice = '• Kỹ thuật ức chế co cứng (QTKT 77/78/201), nẹp giữ tư thế chức năng.\n• Xem xét đánh giá chỉ định thuốc giãn cơ hoặc tiêm Botulinum toxin A nếu co cứng khu trú (lưu ý CCĐ).';
+                } else {
+                    color = 'red'; badgeText = 'Co cứng nặng / Cứng đờ';
+                    meaning = 'Rất khó hoặc không thể vận động thụ động khớp bị ảnh hưởng.';
+                    advice = '• Nguy cơ cao biến dạng khớp và loét tỳ đè.\n• Hội chẩn chuyên khoa PHCN xem xét tiêm Botulinum toxin A hoặc phong bế thần kinh bằng Phenol (QTKT 122, tr.428).';
+                }
+            } else if (type === 'mmse') {
+                const s1 = +document.getElementById('f-mmse-1').value || 0;
+                const s2 = +document.getElementById('f-mmse-2').value || 0;
+                const s3 = +document.getElementById('f-mmse-3').value || 0;
+                const s4 = +document.getElementById('f-mmse-4').value || 0;
+                const s5 = +document.getElementById('f-mmse-5').value || 0;
+                const total = Math.min(30, s1 + s2 + s3 + s4 + s5);
+                scoreText = `${total} / 30 điểm`;
+                detailLines.push(`Định hướng: ${s1}/10 | Ghi nhận: ${s2}/3 | Chú ý/Tính toán: ${s3}/5 | Nhớ lại: ${s4}/3 | Ngôn ngữ/Hình vẽ: ${s5}/9`);
+                if (total >= 24) {
+                    color = 'green'; badgeText = 'Bình thường';
+                    meaning = 'Không gợi ý suy giảm nhận thức trên sàng lọc MMSE.';
+                    advice = 'Khuyến khích duy trì hoạt động trí tuệ, giao tiếp xã hội và vận động thể chất đều đặn.';
+                } else if (total >= 18) {
+                    color = 'yellow'; badgeText = 'Suy giảm nhận thức nhẹ';
+                    meaning = 'Có dấu hiệu suy giảm nhẹ chức năng trí nhớ, chú ý hoặc định hướng.';
+                    advice = '• Bổ sung bài tập tri giác & nhận thức (QTKT 96, tr.336).\n• Theo dõi sát khi hướng dẫn tập ADL và tái đánh giá sau 1–3 tháng.';
+                } else if (total >= 10) {
+                    color = 'orange'; badgeText = 'Suy giảm trung bình';
+                    meaning = 'Cần người nhà giám sát trong sinh hoạt hàng ngày và tập luyện.';
+                    advice = '• Tập giao tiếp đơn giản, cố định lịch sinh hoạt, phòng ngừa té ngã.\n• Phối hợp khám chuyên khoa Thần kinh / Tâm thần.';
+                } else {
+                    color = 'red'; badgeText = 'Suy giảm nặng';
+                    meaning = 'Mất nhiều khả năng nhận thức, phụ thuộc hoàn toàn vào người chăm sóc.';
+                    advice = '• Ưu tiên chăm sóc an toàn, tập các phản xạ/nuốt cơ bản (QTKT 98), phòng biến chứng bất động và loét tỳ đè.';
+                }
+            } else if (type === 'gmfcs') {
+                const age = document.getElementById('f-gmfcs-age').value;
+                const lv = document.getElementById('f-gmfcs-level').value;
+                scoreText = `GMFCS Mức ${lv}`;
+                detailLines.push(`Nhóm tuổi: ${age}`, `Phân loại: Mức ${lv}`);
+                const data = {
+                    'I': ['green', 'Hạn chế tối thiểu', 'Trẻ đi lại không cần trợ giúp, có thể chạy nhảy nhưng tốc độ/thăng bằng giảm nhẹ.', '• Tập điều hợp vận động (QTKT 84), thăng bằng động và thể thao hòa nhập.\n• Tái lượng giá GMFM (QTKT 175) mỗi 6 tháng.'],
+                    'II': ['green', 'Hạn chế nhẹ', 'Đi lại được trong nhà, khó khăn trên địa hình dốc/đông người hoặc đi xa.', '• Tập dáng đi (QTKT 38), tập đi trên địa hình khác nhau (QTKT 46).\n• Cân nhắc nẹp AFO hỗ trợ bàn chân nếu cần.'],
+                    'III': ['yellow', 'Cần dụng cụ trợ giúp', 'Trẻ đi lại cần dụng cụ cầm tay (khung tập đi/nạng) trong nhà; đi xa cần xe lăn.', '• Tập đi với khung/nạng (QTKT 40–41), kiểm soát thân mình.\n• Hướng dẫn gia đình bố trí môi trường thích nghi.'],
+                    'IV': ['orange', 'Tự di chuyển hạn chế', 'Chủ yếu sử dụng xe lăn tự đẩy hoặc xe lăn điện, kiểm soát tư thế hạn chế.', '• Tập ngồi thăng bằng, điều khiển xe lăn (QTKT 86), nẹp chỉnh hình phòng co rút và vẹo cột sống (QTKT 150).'],
+                    'V': ['red', 'Phụ thuộc hoàn toàn', 'Hạn chế nặng kiểm soát đầu cổ và thân mình, phụ thuộc xe lăn đẩy.', '• Tập kiểm soát đầu cổ/thân mình (QTKT 83), đặt tư thế đúng, phòng loét và biến dạng khớp háng/cột sống.']
+                };
+                [color, badgeText, meaning, advice] = data[lv];
+            } else if (type === 'tinetti') {
+                const bal = Math.min(16, +document.getElementById('f-tin-bal').value || 0);
+                const gait = Math.min(12, +document.getElementById('f-tin-gait').value || 0);
+                const total = bal + gait;
+                scoreText = `${total} / 28 điểm`;
+                detailLines.push(`Thăng bằng: ${bal}/16 | Dáng đi: ${gait}/12`);
+                if (total >= 24) {
+                    color = 'green'; badgeText = 'Nguy cơ té ngã THẤP';
+                    meaning = 'Chức năng thăng bằng và dáng đi ổn định.';
+                    advice = 'Duy trì tập luyện sức mạnh chi dưới và sức bền phù hợp lứa tuổi.';
+                } else if (total >= 19) {
+                    color = 'yellow'; badgeText = 'Nguy cơ té ngã TRUNG BÌNH';
+                    meaning = 'Có suy giảm thăng bằng hoặc dáng đi, cần thận trọng khi di chuyển.';
+                    advice = '• Tập thăng bằng tĩnh/động (QTKT 35, 37) và bàn bập bênh (QTKT 64).\n• Xem xét sử dụng gậy hoặc khung hỗ trợ khi đi ngoài trời.';
+                } else {
+                    color = 'red'; badgeText = 'Nguy cơ té ngã CAO';
+                    meaning = 'Nguy cơ ngã rất cao trong sinh hoạt hàng ngày.';
+                    advice = '• Cần giám sát khi đi lại, tập kiểm soát tư thế hội chứng sợ sau ngã (QTKT 153).\n• Cải tạo môi trường sống (tay vịn, ánh sáng, sàn chống trượt).';
+                }
+            } else if (type === 'tug') {
+                const sec = +document.getElementById('f-tug-sec').value || 0;
+                const aid = document.getElementById('f-tug-aid').value || 'Không dùng';
+                scoreText = `${sec.toFixed(1)} giây`;
+                detailLines.push(`Thời gian TUG: ${sec.toFixed(1)} giây`, `Dụng cụ trợ giúp: ${aid}`);
+                if (sec < 10) {
+                    color = 'green'; badgeText = 'Bình thường';
+                    meaning = 'Khả năng di chuyển độc lập tốt, nguy cơ té ngã thấp.';
+                    advice = 'Duy trì vận động thường xuyên và bài tập thăng bằng dự phòng.';
+                } else if (sec < 14) {
+                    color = 'yellow'; badgeText = 'Cần theo dõi (giới hạn)';
+                    meaning = 'Di chuyển chậm nhẹ, có thể tăng nguy cơ ngã khi vội hoặc làm việc kép.';
+                    advice = '• Tập đứng lên ngồi xuống, tập đi trên máy Treadmill hoặc các địa hình (QTKT 44, 46).';
+                } else if (sec < 20) {
+                    color = 'orange'; badgeText = 'Nguy cơ té ngã tăng (>13.5s)';
+                    meaning = 'Có nguy cơ té ngã đáng kể, cần đánh giá chi tiết thăng bằng.';
+                    advice = '• Kết hợp đánh giá Tinetti (QTKT 182), cân nhắc cấp dụng cụ trợ giúp phù hợp và tập mạnh cơ tứ đầu đùi (QTKT 66).';
+                } else {
+                    color = 'red'; badgeText = 'Nguy cơ té ngã CAO (≥20s)';
+                    meaning = 'Hạn chế di chuyển rõ rệt, cần hỗ trợ/giám sát để đảm bảo an toàn.';
+                    advice = '• Tập trong thanh song song (QTKT 39), phòng té ngã tích cực và hướng dẫn người nhà hỗ trợ chuyển tư thế an toàn.';
+                }
+            } else if (type === 'mchat') {
+                const sc = +document.getElementById('f-mchat-score').value || 0;
+                const note = document.getElementById('f-mchat-note').value || 'Không có';
+                scoreText = `${sc} / 20 câu nguy cơ`;
+                detailLines.push(`Điểm nguy cơ M-CHAT: ${sc}/20`, `Ghi chú: ${note}`);
+                if (sc <= 2) {
+                    color = 'green'; badgeText = 'Nguy cơ THẤP';
+                    meaning = 'Không có dấu hiệu nguy cơ rối loạn phổ tự kỷ tại thời điểm sàng lọc.';
+                    advice = 'Nếu trẻ < 24 tháng, sàng lọc lại khi trẻ đủ 24 tháng tuổi. Tiếp tục kích thích giao tiếp sớm.';
+                } else if (sc <= 7) {
+                    color = 'yellow'; badgeText = 'Nguy cơ TRUNG BÌNH';
+                    meaning = 'Cần thực hiện phỏng vấn theo dõi M-CHAT-R/F để làm rõ các câu trả lời nguy cơ.';
+                    advice = '• Chuyển đánh giá chuyên sâu bằng thang điểm CARS (QTKT 173, tr.616) nếu điểm vẫn ≥ 2 sau phỏng vấn.\n• Khuyến khích tương tác mặt đối mặt, hạn chế thiết bị điện tử.';
+                } else {
+                    color = 'red'; badgeText = 'Nguy cơ CAO';
+                    meaning = 'Khả năng cao có rối loạn phổ tự kỷ hoặc chậm phát triển ngôn ngữ/giao tiếp.';
+                    advice = '• Chuyển khám chuyên khoa PHCN Nhi / Tâm bệnh sớm để chẩn đoán xác định.\n• Bắt đầu can thiệp sớm: ABA (QTKT 163), kích thích giao tiếp sớm (QTKT 164).';
+                }
+            } else if (type === 'cars') {
+                const sc = +document.getElementById('f-cars-score').value || 15;
+                const note = document.getElementById('f-cars-note').value || 'Không có';
+                scoreText = `${sc} / 60 điểm`;
+                detailLines.push(`Tổng điểm CARS: ${sc}/60`, `Lĩnh vực nổi bật: ${note}`);
+                if (sc < 30.5) {
+                    color = 'green'; badgeText = 'Không có dấu hiệu tự kỷ';
+                    meaning = 'Tổng điểm 15–30 nằm trong giới hạn không tự kỷ.';
+                    advice = 'Theo dõi phát triển định kỳ theo tuổi (ASQ / Denver).';
+                } else if (sc <= 36.5) {
+                    color = 'yellow'; badgeText = 'Tự kỷ NHẸ đến VỪA';
+                    meaning = 'Tổng điểm 31–36 gợi ý rối loạn phổ tự kỷ mức độ nhẹ đến trung bình.';
+                    advice = '• Xây dựng kế hoạch can thiệp cá nhân hóa: ABA (QTKT 163), trị liệu ngôn ngữ (QTKT 165), điều hòa cảm giác (QTKT 95).';
+                } else {
+                    color = 'red'; badgeText = 'Tự kỷ NẶNG';
+                    meaning = 'Tổng điểm 37–60 gợi ý rối loạn phổ tự kỷ mức độ nặng.';
+                    advice = '• Can thiệp tích cực đa mô thức tần suất cao, phối hợp chặt chẽ giữa bệnh viện, trung tâm giáo dục đặc biệt và gia đình.';
+                }
+            } else if (type === 'mmt') {
+                const name = document.getElementById('f-mmt-name').value || 'Nhóm cơ';
+                const l = +document.getElementById('f-mmt-l').value;
+                const r = +document.getElementById('f-mmt-r').value;
+                const minV = Math.min(l, r);
+                scoreText = `Trái: ${l}/5 | Phải: ${r}/5`;
+                detailLines.push(`Nhóm cơ: ${name}`, `Bậc cơ: Trái ${l}/5, Phải ${r}/5`);
+                if (minV >= 4) {
+                    color = 'green'; badgeText = 'Cơ lực Tốt / Bình thường';
+                    meaning = 'Cơ thắng được trọng lực và kháng lực tốt.';
+                    advice = 'Tập vận động có kháng trở tăng tiến (QTKT 53) và bài tập chức năng.';
+                } else if (minV === 3) {
+                    color = 'yellow'; badgeText = 'Cơ lực Khá (thắng trọng lực)';
+                    meaning = 'Thắng được trọng lực nhưng chưa thắng được kháng lực.';
+                    advice = 'Tập vận động chủ động (QTKT 51) và kháng trở nhẹ tăng dần.';
+                } else if (minV === 2) {
+                    color = 'orange'; badgeText = 'Cơ lực Yếu';
+                    meaning = 'Chỉ cử động được khi loại trừ trọng lực.';
+                    advice = 'Tập vận động có trợ giúp (QTKT 50), giàn treo (QTKT 60) hoặc PNF (QTKT 56/57).';
+                } else {
+                    color = 'red'; badgeText = 'Liệt / Co cơ yếu';
+                    meaning = 'Không có cử động khớp rõ rệt.';
+                    advice = 'Tập vận động thụ động duy trì tầm khớp (QTKT 49), kích thích điện xung/FES (QTKT 202) nếu không có CCĐ.';
+                }
+            } else if (type === 'rom') {
+                const name = document.getElementById('f-rom-name').value || 'Khớp';
+                const l = +document.getElementById('f-rom-l').value || 0;
+                const r = +document.getElementById('f-rom-r').value || 0;
+                const norm = +document.getElementById('f-rom-norm').value || 100;
+                const minPct = Math.round((Math.min(l, r) / norm) * 100);
+                scoreText = `Trái: ${l}° | Phải: ${r}° (Chuẩn: ${norm}°)`;
+                detailLines.push(`Khớp/Động tác: ${name}`, `Góc đo: Trái ${l}°, Phải ${r}° (Chuẩn ${norm}°)`);
+                if (minPct >= 90) {
+                    color = 'green'; badgeText = 'Tầm vận động bình thường';
+                    meaning = `Đạt ${minPct}% so với giới hạn bình thường.`;
+                    advice = 'Duy trì bài tập vận động chủ động hàng ngày.';
+                } else if (minPct >= 70) {
+                    color = 'yellow'; badgeText = 'Hạn chế nhẹ';
+                    meaning = `Đạt ${minPct}% so với giới hạn bình thường.`;
+                    advice = 'Áp dụng nhiệt nóng (parafin/hồng ngoại) trước khi tập kéo giãn nhẹ và di động khớp (QTKT 75).';
+                } else {
+                    color = 'red'; badgeText = 'Hạn chế trung bình - nặng';
+                    meaning = `Chỉ đạt ${minPct}% so với giới hạn bình thường, nguy cơ cứng khớp.`;
+                    advice = '• Tăng cường di động khớp (QTKT 75), kéo giãn trị liệu (QTKT 54) trong ngưỡng chịu đựng.\n• Xem xét kiểm tra nguyên nhân cơ học/xương nếu không cải thiện.';
+                }
+            } else {
+                const sc = document.getElementById('f-gen-score').value;
+                const mx = document.getElementById('f-gen-max').value;
+                const lv = document.getElementById('f-gen-level').value;
+                const note = document.getElementById('f-gen-note').value || 'Không có ghi chú thêm';
+                scoreText = sc ? (mx ? `${sc} / ${mx}` : `${sc}`) : 'Đã ghi nhận mức độ';
+                detailLines.push(`Chỉ số: ${scoreText}`, `Ghi chú lâm sàng: ${note}`);
+                const map = {
+                    normal: ['green', 'Bình thường / Độc lập', 'Chức năng nằm trong giới hạn mong đợi.', 'Duy trì sinh hoạt, giáo dục phòng ngừa và tái lượng giá định kỳ.'],
+                    mild: ['yellow', 'Ảnh hưởng nhẹ / Giám sát', 'Cần hướng dẫn hoặc giám sát một phần khi thực hiện chức năng.', `Áp dụng các kỹ thuật PHCN phù hợp theo hướng dẫn của ${activeToolItem.ref}.`],
+                    moderate: ['orange', 'Ảnh hưởng trung bình / Trợ giúp', 'Cần trợ giúp một phần hoặc dụng cụ thích nghi.', `Xây dựng mục tiêu ngắn hạn, tăng cường tập luyện và xem xét dụng cụ trợ giúp thích nghi (QTKT 97).`],
+                    severe: ['red', 'Ảnh hưởng nặng / Phụ thuộc', 'Phụ thuộc hoàn toàn vào người chăm sóc hoặc hỗ trợ y tế.', `Ưu tiên an toàn, phòng biến chứng thứ phát và tái lượng giá sát sau mỗi đợt điều trị.`]
+                };
+                [color, badgeText, meaning, advice] = map[lv];
+            }
+
+            setResultStyle(color);
+            document.getElementById('tool-score-display').textContent = scoreText;
+            document.getElementById('tool-badge').textContent = badgeText;
+            document.getElementById('tool-meaning').textContent = meaning;
+            document.getElementById('tool-advice').textContent = advice;
+
+            lastToolReport = {
+                toolName: activeToolItem.name,
+                ref: activeToolItem.ref,
+                ptName: document.getElementById('pt-name').value || '(Chưa nhập)',
+                ptId: document.getElementById('pt-id').value || '(Chưa nhập)',
+                ptAge: document.getElementById('pt-age').value || '—',
+                ptGender: document.getElementById('pt-gender').value,
+                ptDx: document.getElementById('pt-dx').value || '(Chưa nhập)',
+                ptDate: document.getElementById('pt-date').value || new Date().toISOString().split('T')[0],
+                ptAssessor: document.getElementById('pt-assessor').value || '(Chưa nhập)',
+                scoreText, badgeText, meaning, advice, detailLines
+            };
+        }
+
+        // Lắng nghe thay đổi thông tin bệnh nhân
+        ['pt-name', 'pt-id', 'pt-age', 'pt-gender', 'pt-dx', 'pt-date', 'pt-assessor'].forEach(id => {
+            const el = document.getElementById(id);
+            if (el) el.addEventListener('input', calculateToolResult);
+        });
+
+        function buildReportText() {
+            if (!lastToolReport) calculateToolResult();
+            const r = lastToolReport;
+            return [
+                '==============================================',
+                '   BIÊN BẢN LƯỢNG GIÁ PHỤC HỒI CHỨC NĂNG',
+                '==============================================',
+                `Công cụ: ${r.toolName} (${r.ref})`,
+                `Ngày lượng giá: ${r.ptDate}`,
+                `Người thực hiện: ${r.ptAssessor}`,
+                '----------------------------------------------',
+                `Bệnh nhân: ${r.ptName} | Mã BN: ${r.ptId}`,
+                `Tuổi / Giới tính: ${r.ptAge} / ${r.ptGender}`,
+                `Chẩn đoán: ${r.ptDx}`,
+                '----------------------------------------------',
+                'THÔNG SỐ CHI TIẾT:',
+                ...r.detailLines.map(l => `- ${l}`),
+                '----------------------------------------------',
+                `KẾT QUẢ: ${r.scoreText}  [${r.badgeText}]`,
+                `Ý nghĩa lâm sàng: ${r.meaning}`,
+                '',
+                'KHUYẾN NGHỊ CAN THIỆP & TƯ VẤN PHCN:',
+                r.advice,
+                '==============================================',
+                'Nguồn tham chiếu: QĐ 3109/2014/QĐ-BYT & QĐ 3553/2025/QĐ-BYT'
+            ].join('\n');
+        }
+
+        function copyAssessmentReport() {
+            const text = buildReportText();
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+            showToast('Đã sao chép biên bản lượng giá vào clipboard!');
+        }
+
+        function downloadAssessmentTxt() {
+            const text = buildReportText();
+            const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            const safeName = (lastToolReport.ptName || 'benh_nhan').replace(/\s+/g, '_');
+            a.href = url;
+            a.download = `LuongGia_${safeName}_${lastToolReport.ptDate}.txt`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast('Đã tải xuống file báo cáo (.txt)!');
+        }
+
+        function printAssessmentReport() {
+            const r = lastToolReport;
+            const win = window.open('', '_blank', 'width=850,height=700');
+            if (!win) {
+                showToast('Trình duyệt đã chặn cửa sổ in. Hãy cho phép popup.');
+                return;
+            }
+            win.document.write(`
+                <!DOCTYPE html><html lang="vi"><head><meta charset="UTF-8"><title>In kết quả lượng giá - ${r.toolName}</title>
+                <style>
+                    body { font-family: Arial, sans-serif; color: #0f172a; padding: 30px; line-height: 1.5; }
+                    h1 { font-size: 18px; margin: 0 0 4px; color: #0f766e; text-transform: uppercase; }
+                    .sub { font-size: 12px; color: #475569; margin-bottom: 20px; border-bottom: 2px solid #0f766e; padding-bottom: 10px; }
+                    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 20px; font-size: 13px; margin-bottom: 18px; }
+                    .box { border: 1px solid #cbd5e1; border-radius: 8px; padding: 14px; margin-bottom: 16px; }
+                    .score { font-size: 20px; font-weight: bold; color: #0369a1; }
+                    .badge { display: inline-block; padding: 2px 10px; border-radius: 99px; background: #f1f5f9; font-weight: bold; font-size: 12px; margin-left: 8px; }
+                    .advice { white-space: pre-line; font-size: 13px; }
+                    .footer { margin-top: 40px; display: flex; justify-content: space-between; font-size: 12px; text-align: center; }
+                </style></head><body>
+                    <h1>Phiếu kết quả lượng giá Phục hồi chức năng</h1>
+                    <div class="sub"><strong>${r.toolName}</strong> (${r.ref}) &nbsp;|&nbsp; Nguồn chuẩn: QĐ 3109/2014 & QĐ 3553/2025/QĐ-BYT</div>
+                    <div class="grid">
+                        <div><strong>Họ tên BN:</strong> ${r.ptName}</div>
+                        <div><strong>Mã BN/Hồ sơ:</strong> ${r.ptId}</div>
+                        <div><strong>Tuổi / Giới:</strong> ${r.ptAge} / ${r.ptGender}</div>
+                        <div><strong>Ngày lượng giá:</strong> ${r.ptDate}</div>
+                        <div style="grid-column: span 2;"><strong>Chẩn đoán:</strong> ${r.ptDx}</div>
+                    </div>
+                    <div class="box">
+                        <div style="font-size:12px; font-weight:bold; color:#475569; margin-bottom:6px;">THÔNG SỐ GHI NHẬN</div>
+                        <ul style="margin:0; padding-left:18px; font-size:13px;">
+                            ${r.detailLines.map(l => `<li>${l}</li>`).join('')}
+                        </ul>
+                    </div>
+                    <div class="box" style="background:#f8fafc;">
+                        <div style="font-size:12px; font-weight:bold; color:#475569; margin-bottom:6px;">KẾT QUẢ & PHÂN LOẠI</div>
+                        <div><span class="score">${r.scoreText}</span> <span class="badge">${r.badgeText}</span></div>
+                        <p style="font-size:13px; margin:8px 0 0;"><strong>Ý nghĩa lâm sàng:</strong> ${r.meaning}</p>
+                    </div>
+                    <div class="box">
+                        <div style="font-size:12px; font-weight:bold; color:#0f766e; margin-bottom:6px;">KHUYẾN NGHỊ CAN THIỆP & TƯ VẤN PHCN</div>
+                        <div class="advice">${r.advice}</div>
+                    </div>
+                    <div class="footer">
+                        <div>Ngày ${r.ptDate}</div>
+                        <div><strong>Bác sĩ / Kỹ thuật viên lượng giá</strong><br><br><br>${r.ptAssessor}</div>
+                    </div>
+                </body></html>
+            `);
+            win.document.close();
+            win.focus();
+            setTimeout(() => win.print(), 300);
+        }
+
+        function resetAssessmentTool() {
+            ['pt-name', 'pt-id', 'pt-age', 'pt-dx', 'pt-assessor'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.value = '';
+            });
+            if (activeToolItem) renderToolFields(getToolType(activeToolItem.name));
+            calculateToolResult();
+            showToast('Đã làm mới biểu mẫu lượng giá.');
+        }
+
+        function openAssessmentLibrary() {
+            renderAssessments('all');
+            const modal = document.getElementById('assessment-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+        function closeAssessmentLibrary() {
+            const modal = document.getElementById('assessment-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+        document.getElementById('assessment-modal').addEventListener('click', (e) => {
+            if (e.target.id === 'assessment-modal') closeAssessmentLibrary();
+        });
+        document.querySelectorAll('.acat-chip').forEach(chip => {
+            chip.addEventListener('click', () => {
+                document.querySelectorAll('.acat-chip').forEach(c => {
+                    c.className = 'acat-chip px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-tealmed-50 transition';
+                });
+                chip.className = 'acat-chip px-3 py-1.5 rounded-lg text-xs font-semibold bg-tealmed-600 text-white shadow-sm transition';
+                renderAssessments(chip.dataset.acat);
+            });
+        });
+
+        // ==================== TÌM KIẾM THÔNG MINH REAL-TIME (DASHBOARD) ====================
+        let activeQuickFilter = 'all';
+        const searchInput = document.getElementById('global-search');
+        const clearBtn = document.getElementById('clear-search');
+        const resultsContainer = document.getElementById('search-results-container');
+        const resultsGrid = document.getElementById('search-results-grid');
+        const searchCount = document.getElementById('search-count');
+
+        function performGlobalSearch() {
+            const q = searchInput.value.toLowerCase().trim();
+            clearBtn.classList.toggle('hidden', q.length === 0);
+
+            if (q.length === 0 && activeQuickFilter === 'all') {
+                resultsContainer.classList.add('hidden');
+                return;
+            }
+
+            let html = '';
+            let count = 0;
+
+            // Lọc bệnh lý
+            if (activeQuickFilter !== 'QTKT') {
+                const matchedDiseases = DISEASES.filter(d => {
+                    const matchCat = activeQuickFilter === 'all' || d.category === activeQuickFilter;
+                    const matchQuery = !q ||
+                        d.title.toLowerCase().includes(q) ||
+                        d.summary.toLowerCase().includes(q) ||
+                        d.keywords.toLowerCase().includes(q) ||
+                        d.safetyAlert.toLowerCase().includes(q) ||
+                        d.qtktLink.toLowerCase().includes(q);
+                    return matchCat && matchQuery;
+                });
+
+                matchedDiseases.forEach(d => {
+                    count++;
+                    html += `
+                        <div onclick="openDetailModal('${d.id}')" class="cursor-pointer bg-white rounded-xl p-4 border border-slate-200 hover:border-tealmed-400 shadow-sm transition">
+                            <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-tealmed-50 text-tealmed-700">${d.category}</span>
+                            <h4 class="font-bold text-slate-900 mt-1.5">${d.title}</h4>
+                            <p class="text-xs text-slate-600 mt-1 line-clamp-2">${d.summary}</p>
+                            <p class="text-[11px] text-rose-600 font-medium mt-2 line-clamp-1">⚠ ${d.safetyAlert}</p>
+                        </div>
+                    `;
+                });
+            }
+
+            // Lọc QTKT
+            if (activeQuickFilter === 'all' || activeQuickFilter === 'QTKT') {
+                const matchedQTKT = QTKT_DATA.filter(item =>
+                    !q ||
+                    item.code.toLowerCase().includes(q) ||
+                    item.stt.toLowerCase().includes(q) ||
+                    item.name.toLowerCase().includes(q) ||
+                    item.note.toLowerCase().includes(q)
+                );
+                matchedQTKT.forEach(item => {
+                    count++;
+                    html += `
+                        <div onclick="switchTab('qtkt')" class="cursor-pointer bg-white rounded-xl p-4 border border-slate-200 hover:border-bluemed-400 shadow-sm transition">
+                            <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-bluemed-50 text-bluemed-700">QTKT • ${item.code}</span>
+                            <h4 class="font-bold text-slate-900 mt-1.5">${item.name}</h4>
+                            <p class="text-xs text-slate-600 mt-1">${item.note} (${item.page})</p>
+                        </div>
+                    `;
+                });
+            }
+
+            searchCount.textContent = count;
+            resultsGrid.innerHTML = count > 0 ? html : '<div class="col-span-full text-center py-8 text-slate-500 text-sm">Không tìm thấy kết quả phù hợp. Thử từ khóa khác như: <i>Ponsetti, động kinh, 17.1</i>.</div>';
+            resultsContainer.classList.remove('hidden');
+        }
+
+        searchInput.addEventListener('input', performGlobalSearch);
+        clearBtn.addEventListener('click', () => { searchInput.value = ''; performGlobalSearch(); });
+
+        document.querySelectorAll('.filter-chip').forEach(chip => {
+            chip.addEventListener('click', () => {
+                document.querySelectorAll('.filter-chip').forEach(c => {
+                    c.className = 'filter-chip px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 text-slate-700 hover:bg-tealmed-50 hover:text-tealmed-700 transition';
+                });
+                chip.className = 'filter-chip px-3 py-1.5 rounded-lg text-xs font-medium bg-tealmed-600 text-white shadow-sm transition';
+                activeQuickFilter = chip.dataset.filter;
+                performGlobalSearch();
+            });
+        });
+
+        // Khởi tạo giao diện ban đầu
+        renderCatalog();
+        renderTree('spine', 'start');
+        renderSafety();
+        renderQTKT();
+        renderTOC();
+    </script>
+</body>
+</html>
